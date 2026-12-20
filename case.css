@@ -41,7 +41,18 @@ footer#contact{background:white;color:#191919;padding:5vw 2vw;justify-content:sp
 .cinema .reel{object-fit:cover;cursor:pointer}
 .cinema .tools{position:absolute;inset:50% 1.6vw auto;transform:translateY(-50%);display:flex;align-items:center;gap:12px;transition:opacity .3s;text-shadow:0 1px 4px #000}
 .cinema button{color:white!important;padding:12px;font:inherit}
-.cinema .leave{position:absolute;left:50%;bottom:1.5vw;transform:translateX(-50%);font-size:20px}
+.cinema .leave{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:3}
+.cinema .leave,dialog .rail .filmExit,#clips .dismiss.filmExit,dialog #close.filmExit{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ background:#13151aeb;color:white;border:1px solid #ffffff8c;border-radius:24px;
+ font:500 15px/1.2 Arial,sans-serif;min-height:46px;width:auto;padding:0 18px;
+ box-shadow:0 2px 12px #0003;white-space:nowrap;cursor:pointer
+}
+.filmExit:before{content:'×';font:24px/1 Arial}
+.filmExit:focus-visible{outline:3px solid #85caff;outline-offset:3px}
+.cinema .leave:hover,dialog .rail .filmExit:hover,#clips .dismiss.filmExit:hover,dialog #close.filmExit:hover{opacity:1;background:#30343b}
+#clips .dismiss.filmExit{display:flex;margin:10px 0 10px auto;position:sticky;top:6px;z-index:2}
+.filmScreen .rail{position:sticky;top:0;background:#f9f9f8;z-index:2}
 .cinema input{flex:1;min-width:0;appearance:none;background:linear-gradient(to right,white var(--pos),#ffffff70 var(--pos)) center/100% 2px no-repeat;height:32px;cursor:pointer}
 .cinema input::-webkit-slider-thumb{appearance:none;background:white;width:7px;height:7px;border-radius:50%}
 .cinema.quiet .tools:not(:focus-within){opacity:0}
@@ -89,3 +100,4 @@ footer#contact{gap:10px;font-size:11px;padding:10vw 4vw}
  }
 }
 
+.cinema .reel{background:#080808}

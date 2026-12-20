@@ -67,10 +67,18 @@ function featurePanel(btn,type){
  if(!bike)panel.firstChild.insertAdjacentHTML('beforeend','<b>[ ▶ ]　00:24</b>')
  btn.append(panel,...labels)
 }
+function labelFilmExit(button){
+ const name=document.documentElement.lang==='zh-Hant'?'關閉影片':'閉じる'
+ button.textContent=name
+ button.setAttribute('aria-label',name)
+ button.setAttribute('aria-keyshortcuts','Escape')
+ button.classList.add('filmExit')
+}
 function playNight(){
  const d=document.createElement('dialog')
  d.className='folioViewer filmScreen'
  d.innerHTML='<div class="rail"><span>NIGHTFALL　/　3D ANIMATION</span><button aria-label="Close">[ × ]</button></div><video controls autoplay muted playsinline poster="assets/nightfall.webp" src="assets/nightfall.mp4"></video>'
+ labelFilmExit(d.querySelector('button'))
  d.querySelector('button').onclick=()=>d.close()
  d.onclose=()=>{d.querySelector('video').pause();d.remove()}
  document.body.append(d);d.showModal()

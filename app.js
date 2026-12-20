@@ -28,7 +28,13 @@ for(const book of editions){
 }
 works.push(['nightfall.webp','Nightfall','Motion','3D'])
 const dialog=$('dialog'),content=$('#content');
-function show(html){content.innerHTML=html;dialog.showModal();dialog.scrollTop=0}
+function show(html){
+ content.innerHTML=html
+ const close=$('#close')
+ if(content.querySelector('video'))labelFilmExit(close)
+ else{close.classList.remove('filmExit');close.textContent='×';close.setAttribute('aria-label','Close')}
+ dialog.showModal();dialog.scrollTop=0
+}
 
 const hero=$('#hero'),canvas=$('#drone');
 let scene=null,index=0,focus=false;
@@ -146,7 +152,7 @@ if(query.get('type')==='3D')applyFilter('3D')
 
 
 const movie=$('.movie video'),clips=$('#clips'),labPanel=$('#labPanel')
-$('#trailer').onclick=()=>{clips.showModal();playTab(0)}
+$('#trailer').onclick=()=>{labelFilmExit(clips.querySelector('.dismiss'));clips.showModal();playTab(0)}
 clips.querySelector('.dismiss').onclick=()=>clips.close()
 clips.onclick=e=>{if(e.target===clips)clips.close()}
 clips.onclose=()=>movie.pause()

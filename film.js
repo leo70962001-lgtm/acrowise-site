@@ -58,6 +58,7 @@ function open(e){
  cinema.className='cinema'
  cinema.setAttribute('role','dialog');cinema.setAttribute('aria-modal','true');cinema.setAttribute('aria-label','ORBIT 01')
  cinema.innerHTML='<div class="tools"><button aria-label="Play / pause">Ⅱ</button><span>0:00</span><input type="range" min="0" max="6" step=".01" value="0" aria-label="Seek"><span>0:06</span></div><button class="leave" aria-label="Close film">[×]</button>'
+ labelFilmExit(cinema.querySelector('.leave'))
  document.body.append(cinema);cinema.prepend(v)
  $('main').inert=$('footer').inert=true
  document.documentElement.style.overflow='hidden'
