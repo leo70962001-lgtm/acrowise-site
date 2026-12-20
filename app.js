@@ -152,10 +152,33 @@ if(query.get('type')==='3D')applyFilter('3D')
 
 
 const movie=$('.movie video'),clips=$('#clips'),labPanel=$('#labPanel')
-$('#trailer').onclick=()=>{labelFilmExit(clips.querySelector('.dismiss'));clips.showModal();playTab(0)}
+$('#trailer').onclick=()=>{labelFilmExit(clips.querySelector('.dismiss'));clips.showModal();preview.pause();movie.muted=false;playTab(0)}
 clips.querySelector('.dismiss').onclick=()=>clips.close()
 clips.onclick=e=>{if(e.target===clips)clips.close()}
-clips.onclose=()=>movie.pause()
+clips.onclose=()=>{movie.pause();syncPreview()}
+const preview=$('.teaser video'), togglePreview=$('.teaser button')
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+let inView=false, wantsPlay=!still.matches
+function previewLabel(){
+ const paused=preview.paused
+ togglePreview.textContent=paused?'▶':'Ⅱ'
+ togglePreview.setAttribute('aria-label',zh?(paused?'播放精華':'暫停精華'):(paused?'ダイジェストを再生':'ダイジェストを一時停止'))
+}
+function syncPreview(){
+ if(inView&&wantsPlay&&!document.hidden&&!clips.open){
+  preview.play().catch(err=>{if(err.name!=='AbortError'){wantsPlay=false;previewLabel()}})
+ }else preview.pause()
+}
+preview.onplay=preview.onpause=previewLabel
+previewLabel()
+$('#lang').addEventListener('click',previewLabel)
+togglePreview.onclick=()=>{wantsPlay=preview.paused;syncPreview()}
+still.onchange=()=>{wantsPlay=!still.matches;syncPreview()}
+document.addEventListener('visibilitychange',syncPreview)
+new IntersectionObserver(([entry])=>{
+ inView=entry.intersectionRatio>=.25
+ syncPreview()
+},{threshold:.25}).observe(preview)
 function revealLab(){
  if(['#labPanel','#hero','#stage'].includes(location.hash)){
   labPanel.open=true
@@ -168,9 +191,9 @@ revealLab()
 function playTab(i){
  const buttons=all('.movie button')
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- movie.pause();movie.controls=i!==2;movie.poster=i===2?'assets/room.png':i===1?'game/tools/sweet-bomb-11/city13/input/city13-1-first.png':'assets/sweet.png'
- if(i===2){movie.removeAttribute('src');movie.load();return}
- movie.src=i?'game/tools/sweet-bomb-11/city13/cut1.mp4':'assets/sweet.mp4';movie.play().catch(()=>{})
+ movie.pause();movie.controls=i!==3;movie.poster=i===0?'assets/maid-poster.webp':i===3?'assets/room.png':i===2?'game/tools/sweet-bomb-11/city13/input/city13-1-first.png':'assets/sweet.png'
+ if(i===3){movie.removeAttribute('src');movie.load();return}
+ movie.src=i===0?'assets/maid-trailer-'+(zh?'zh':'ja')+'.mp4':i===2?'game/tools/sweet-bomb-11/city13/cut1.mp4':'assets/sweet.mp4';movie.play().catch(()=>{})
 }
 all('.movie button').forEach((b,i)=>b.onclick=()=>playTab(i))
 movie.onended=()=>{let m=movie.src.match(/cut([1-3])[.]mp4/);if(m){movie.src=movie.src.replace(m[0],'cut'+(+m[1]+1)+'.mp4');movie.play().catch(()=>{})}}
