@@ -59,7 +59,7 @@ all('#finishes button').forEach((b,i)=>b.onclick=()=>{scene.paint(i);all('#finis
 const tabs={Selected:['厳選','精選'],All:['すべて','全部'],'2D':['2D','2D'],'3D':['3D','3D'],Graphic:['グラフィック','平面設計'],Client:['制作実績','實績']};
 const models=new Set(['aw-pair.webp','work12.png','work11.png','work13.png','work2.jpg','work5.jpg','work6.jpg']);
 const media=w=>models.has(w[0])||w[3]==='3D'?'3D':'2D';
-const matches=(w,key)=>key==='Selected'?[23,26,21,13,18,19,0,1,20,4,5,12].includes(works.indexOf(w)):key==='All'||media(w)===key||(key==='Client'&&w[3]==='HIKKY')||key===w[2];
+const matches=(w,key)=>key==='Selected'?[23,26,18,0,1].includes(works.indexOf(w)):key==='All'||media(w)===key||(key==='Client'&&w[3]==='HIKKY')||key===w[2];
 function label(w){
  const [img,,cat,credit]=w;
  if(cat==='Motion')return '3D　/　ANIMATION　00:24';if(credit==='3D')return '3D　/　'+(zh?'模型製作':'モデリング');if(credit==='2D')return '2D　/　'+(zh?'插畫與設定':'イラスト・設定');if(cat==='Graphic')return '2D　/　'+(credit==='Identity'?(zh?'名片識別':'名刺デザイン'):(zh?'賀卡插畫':'ポストカード'));if(cat==='Film')return '3D　/　CG FILM + WEBGL';if(cat==='Game')return zh?'2D　/　獨立開發':'2D　/　自主開発';const kind=credit==='HIKKY'?(img==='work13.png'?['アバター・背景','角色與場景']:['ルームモデル','空間建模']):cat==='Props'?['自社商品','自有商品']:cat==='Character'?['キャラクター設定','角色設定']:img==='gate.jpg'?['建築設定','建築設定']:['背景美術','背景美術'];
@@ -70,7 +70,7 @@ function applyFilter(key){
  for(let b of all('.filters button')){
   const id=b.dataset.key;
   b.setAttribute('aria-pressed',id===key);
-  b.innerHTML=tabs[id][+zh]+'<span>'+works.filter(w=>matches(w,id)).length+'</span>'
+  b.textContent=tabs[id][+zh]
  }
  let link=document.querySelector('#artLink')
  if(!link){link=document.createElement('a');link.id='artLink';$('#grid').before(link)}
@@ -112,7 +112,7 @@ if(i===23||i===26)featurePanel(btn,i===23?'bike':'movie')
  btn.onclick=()=>detail(item);$('#grid').append(btn)
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){btn.classList.add('wait');reveal.observe(btn);btn.onfocus=()=>btn.classList.remove('wait')}
  }
- const heading=$('#works h2');
+ const heading=$('#works h1');
  heading.firstChild.textContent=({World:zh?'場景':'背景',Character:zh?'角色':'キャラクター',Props:zh?'道具':'小物'})[filter]||'Works';
  $('sup').textContent=$('#grid').childElementCount
 }
@@ -122,9 +122,9 @@ const svc=[
 ['Props & Accessories','ゲームの小物や楽器、VRChat向けのアクセサリーを制作します。','遊戲道具、樂器及 VRChat 飾品建模。','Props'],
 ['Film & VFX','3DCG映像や広告映像のライティング、エフェクト、コンポジットに対応します。','3DCG 影片與廣告的燈光、特效及後期合成。',null]];
 function services(){
-let open=[...all('details')].map(x=>x.open);
-$('#list').innerHTML=svc.map(([name,jp,tw,cat],i)=>'<details '+((open[i]??!i)?'open':'')+'><summary>'+name+'</summary><p>'+(zh?tw:jp)+'</p><button>'+(cat?zh?'查看相關作品':'関連作品を見る':zh?'聯絡我們':'制作の相談')+'　↗</button></details>').join('');
-all('details button').forEach((b,i)=>b.onclick=()=>{let cat=svc[i][3];if(cat){applyFilter(cat);$('#works').scrollIntoView()}else $('#contact').scrollIntoView()})
+let open=[...all('#list details')].map(x=>x.open);
+$('#list').innerHTML=svc.map(([name,jp,tw,cat],i)=>'<details '+((open[i]??false)?'open':'')+'><summary>'+name+'</summary><p>'+(zh?tw:jp)+'</p><button>'+(cat?zh?'查看相關作品':'関連作品を見る':zh?'聯絡我們':'制作の相談')+'　↗</button></details>').join('');
+all('#list details button').forEach((b,i)=>b.onclick=()=>{let cat=svc[i][3];if(cat){applyFilter(cat);$('#works').scrollIntoView()}else $('#contact').scrollIntoView()})
 }
 
 $('#lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh-Hant':'ja';$('#lang').textContent=zh?'日本語':'繁中';all('[data-zh]').forEach(el=>{el.dataset.ja??=el.textContent;el.textContent=zh?el.dataset.zh:el.dataset.ja});services();applyFilter(filter);select(index);menu(false)}
@@ -145,7 +145,20 @@ if(query.get('type')==='3D')applyFilter('3D')
 
 
 
-const movie=$('.movie video')
+const movie=$('.movie video'),clips=$('#clips'),labPanel=$('#labPanel')
+$('#trailer').onclick=()=>{clips.showModal();playTab(0)}
+clips.querySelector('.dismiss').onclick=()=>clips.close()
+clips.onclick=e=>{if(e.target===clips)clips.close()}
+clips.onclose=()=>movie.pause()
+function revealLab(){
+ if(['#labPanel','#hero','#stage'].includes(location.hash)){
+  labPanel.open=true
+  $(location.hash).scrollIntoView()
+ }
+}
+$('#projects a[href="#labPanel"]').addEventListener('click',()=>{labPanel.open=true})
+addEventListener('hashchange',revealLab)
+revealLab()
 function playTab(i){
  const buttons=all('.movie button')
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))

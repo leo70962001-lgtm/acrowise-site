@@ -173,3 +173,46 @@ footer#contact>a{background:none;padding:0 0 5px;border-radius:0;border-bottom:1
 .cover .prism .number{top:43.8%;font-size:min(6.1svh,5.7vw)}
 @media(max-width:740px){.cover .prism{width:min(87vw,59svh)}.cover .prism .number{font-size:min(8vw,5.5svh)}}
 @media(max-height:600px){.cover .prism{width:min(72vw,55svh)}}
+
+/* Studio overview */
+.cover .baseline .entry{margin:0}
+.cover .turn{bottom:-5%}
+.cover .turn output{display:none}
+#works{padding-block:6vw}
+#works h1{font:400 var(--type)/1.25 Arial;letter-spacing:0;text-transform:uppercase;margin:0}
+#works h1 sup{font:11px Arial;margin-left:6px}
+#works .row{align-items:center}
+#works .filters{justify-content:space-between;gap:8px}
+#grid .card small{display:none}
+#grid .card strong{font-size:var(--type);font-weight:400}
+#indie{display:grid;align-items:center;padding:5vw 0;grid-template-columns:1fr 1fr;gap:var(--pad)}
+#indie .berry{width:min(100%,39svh);justify-self:center;grid-row:1}
+#indie .berry img{height:auto;aspect-ratio:9/16}
+#indie .gamecopy{align-self:center;padding:0}
+#indie .gamecopy small{color:#777;font:var(--type) Arial}
+#indie h2{font-size:clamp(44px,6vw,104px);margin:1.6vw 0}
+#indie .gamecopy p{margin:1.8em 0 2em;max-width:21em}
+#indie .playgame,#indie #trailer{font:var(--type) Arial;padding:10px 0;white-space:nowrap}
+#indie #trailer{margin-left:1.6vw}
+#clips{background:#131313;color:white;width:min(92vw,960px);padding:0 18px 16px}
+#clips .dismiss{display:block;margin-left:auto;padding:14px 0}
+#clips video{max-height:60svh;border-radius:0}
+#clips .movie{margin:0}
+#clips a,#clips button{color:#ccc;font-size:13px}
+#clips .movie [aria-pressed=true]{color:white;border-color:white}
+#clips>a{display:inline-block;margin-top:20px}
+#labPanel{margin:0 var(--pad);border-color:#ddd;scroll-margin-top:75px}
+#labPanel summary{font:var(--type) Arial;letter-spacing:0}
+#services details{border-color:#ddd}
+#contact p{display:none}
+#contact h2{margin-bottom:20px}
+@media(max-width:740px){
+#works .filters{gap:6px}
+#works h1{margin-bottom:12px}
+#indie{padding:10vw 0}
+#indie .gamecopy p{margin:14px 0;font-size:13px}
+#indie h2{font-size:9vw;margin:12px 0}
+#indie .gamecopy .playgame,#indie #trailer{display:block;width:fit-content;margin:0}
+.cover .turn{bottom:0}
+#clips .movie div{justify-content:space-between;gap:4px}
+}
