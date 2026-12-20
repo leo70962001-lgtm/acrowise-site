@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACROWISE — CG Design Studio</title><link rel="icon" href="assets/a.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="cover.css"><link rel="stylesheet" href="case.css"><link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="studio.css"></head>
+<body id="top">
+
+<main><div class="cover" id="start">
+ <header class="mast">
+ <a class="brand logo" href="index.html">ACROWISE <img alt="" src="assets/a.svg"></a>
+ <div class="directory"><a href="#top" aria-current="page">START</a><a href="#works" >CASES</a><a href="3d.html#lab" >3D LAB</a><a href="#indie" >INDIE GAME</a><a href="#services" >INFO</a></div>
+ <button id="lang">繁中</button>
+ <button hidden id="menu">Menu</button>
+ </header>
+ <div class="frame-area"><div class="prism">
+<button class="wing west"></button><button class="wing east"></button><button class="fold" type="button" aria-label="Play ORBIT 01"><video class="reel" loop playsinline muted preload="metadata" poster="assets/orbit-macro.webp" aria-hidden="true"><source src="assets/orbit-macro.mp4" type="video/mp4"></video></button>
+ <span class="number" aria-hidden="true">CG</span></div><div class="turn"><button aria-label="Previous works">[ ← ]</button><output>01 / 06</output><button aria-label="Next works">[ → ]</button></div></div>
+ <div class="baseline"><div class="transport"><button class="play"><i>[ ▶ ]</i> PLAY</button><button class="freeze" aria-label="Pause preview">[ Ⅱ ]</button></div>
+ <div class="context"><i>[ ○ ]</i><span>[ PROJECT CONTEXT ]</span><a class="entry" href="3d.html">ORBIT 01　↗<br><span data-zh="概念手機・互動拆解">コンセプトスマートフォン</span></a><div class="facts">[ STUDIO ] ACROWISE<br>[ YEAR ] 2026</div></div>
+ <a class="next" href="#projects" aria-label="Scroll down">[ ↓ ]</a></div>
+ </div>
+
+<div id="projects" class="guide"><a href="#top" aria-label="Top"><img src="assets/a.svg" alt=""></a><div><a href="#works">CASES</a><a href="#indie">INDIE</a><a href="#hero">LAB</a><a href="#services">INFO</a></div></div><div class="studioIntro"><a href="#about">[ ACROWISE ]</a><h1><span data-zh="日本與台灣的 CG 團隊，">日本と台湾を拠点に、</span><span data-zh="為遊戲與影像打造角色、">ゲームや映像のキャラクターと</span><span data-zh="場景與動畫。">世界をつくるCGスタジオです。</span></h1></div><section id="works" class="wrap"><div class="row"><h2>Works<sup aria-live="polite">12</sup></h2><div class="filters" role="group" aria-label="Works"></div></div><div id="grid"></div></section>
+<section id="indie"><a class="berry" href="assets/berry-cg.webp" target="_blank" rel="noopener"><img loading="lazy" alt="SWEET BOMB — Berry" src="assets/berry-cg.webp"></a><div class="gamecopy"><small data-zh="獨立開發　/　網頁遊戲">自主開発　/　ブラウザゲーム</small><h2>SWEET<br>BOMB<span>✦</span></h2><h3 data-zh="甜心炸彈　・　炸彈女僕">甜心炸彈　・　BOMB MAIDS</h3><p data-zh="在女僕咖啡廳接下委託，放置炸彈清除怪物，帶著獎勵回房間布置新家具。">メイドカフェで依頼を受け、爆弾でモンスターを退治。報酬でお部屋を飾ろう。</p><a class="playgame" target="_blank" rel="noopener" href="game/tools/sweet-bomb-11/play.html" data-zh="立即試玩開發版　↗">開発版を遊ぶ　↗</a><a target="_blank" rel="noopener" href="https://leo70962001-lgtm.github.io/bomb-maids/" data-zh="舊版遊戲　↗">旧版を遊ぶ　↗</a></div>
+<div class="movie"><video muted playsinline controls preload="none" poster="assets/sweet.png" src="assets/sweet.mp4" aria-label="SWEET BOMB"></video><div><button aria-pressed="true" data-zh="標題動畫">タイトル</button><button aria-pressed="false" data-zh="序章動畫">プロローグ</button><button aria-pressed="false" data-zh="遊戲畫面">ゲーム画面</button></div></div></section>
+<div class="labtitle"><a class="openlab" href="3d.html">[ ORBIT 01 ]　CASE STUDY ↗</a><button class="replay">[ ▶ ]　PLAY FILM</button></div><section id="hero" data-slide="0" aria-label="Featured projects">
+<div class="scene"><canvas id="drone" tabindex="0" aria-label="Orbit 01 / Drag or use arrow keys"></canvas></div>
+<div class="caption" aria-live="polite"><div class="tag"></div><h2></h2><p></p><button id="view"></button></div>
+<div class="panel" hidden><button id="exit">×</button><div id="finishes"><button aria-label="Pearl" style="--sw:#fff"></button><button aria-label="Cobalt" style="--sw:#2057ff"></button><button aria-label="Vermilion" style="--sw:#ff5927"></button></div><button id="wire">Wireframe</button><button id="explode">Explode</button><button id="reset">Reset</button></div>
+<div class="bottom"><div class="counter"><b>01</b><div><i></i></div>03</div><div class="steps"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div><div class="hint"><span></span><button id="pause" aria-label="Pause">Ⅱ</button></div></div>
+</section>
+<section id="stage" aria-label="ACROWISE — Interactive sculpture">
+<div id="pool"><canvas id="field" role="button" tabindex="0" aria-label="Scatter shapes / Click or press Enter"></canvas>
+
+</div><div class="strip"><button id="motion" aria-label="Pause motion">Ⅱ</button><span class="cross">+</span><a href="#services">Services　↓</a><span class="cross">+</span><a class="skip" href="#works">Works ↘</a></div></section><section id="services" class="wrap split"><h2>Services</h2><div id="list"></div></section>
+<section id="about" class="wrap split"><div><h2>Studio</h2><p data-zh="ACROWISE 以日本和台灣為據點，製作遊戲角色、映像與虛擬空間。">アクローワイズ株式会社は、日本と台湾を拠点に、ゲームのキャラクターや映像、バーチャル空間を制作しています。</p><p>〒166-0003<br>東京都杉並区高円寺南 5-21-3</p><a href="https://acro-wise.com/about/">Company profile　↗</a></div><button id="ident"><img src="assets/a.svg" alt=""><span>▶　Studio ident　 00:05</span></button></section>
+</main>
+<footer id="contact" class="wrap"><h2>Contact</h2><p data-zh="洽詢製作時，請說明項目內容、預計時程及需要的製作範圍。">制作のご相談には、企画概要・希望納期・ご依頼範囲をお知らせください。</p>
+<a href="https://x.com/ACRO_WISE">X　@ACRO_WISE　↗</a>
+<div class="row"><small>© ACROWISE CO., LTD.</small><a href="https://acrowisejapan.booth.pm/">BOOTH Shop ↗</a><a href="#top">Top ↑</a></div></footer>
+<dialog aria-label="ACROWISE"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<script src="folio.js"></script><script src="assets/three.js"></script><script src="assets/orbit-parts.js"></script><script src="viewer.js"></script><script src="assets/cannon.js"></script><script src="field.js"></script><script src="app.js"></script><script src="film.js"></script><script src="prism.js"></script></body></html>
+
+

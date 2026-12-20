@@ -1,0 +1,157 @@
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+let zh=false,filter='All';
+const works=[
+['sakura.jpg','桜の坂道','World','Background art','桜並木とゴールゲートを描いた背景美術。石垣の影と雲の光で坂道の奥行きを表現。','櫻花街道背景美術。石牆的陰影與遠方雲光帶出坡道的縱深。'],
+['work12.png','MyVket — 五色屋「払暁」','World','HIKKY','和室のルームモデルを制作しました。','和室空間模型製作。'],
+['sphinx.png','Sphinx','Character','Design study','クリーチャーの正面・側面と装飾、表面素材の設定。','生物正面、側面、裝飾與表面材質設定。'],
+['tree_rena.png','Rena','Character','Design study','衣装の配色と、側面・背面のシルエット。','服裝配色、側面與背面輪廓設定。'],
+['work11.png','MyVket — Trick or Treat','World','HIKKY','ハロウィンをテーマにしたルームモデルを制作しました。','萬聖節主題房間建模。'],
+['work13.png','Virtual Market 2023 Summer','World','HIKKY','企業ブース内のアバターと背景モデルの制作に参加しました。','參與企業展位內的角色與背景模型製作。'],
+['work2.jpg','Aviate','Props','VRChat','VRChat用サングラス。','VRChat 太陽眼鏡配件。','5967679'],
+['wraith.png','Wraith','Character','Design study','浮遊するキャラクターと武器の構造を示す設定画。','浮空角色與武器結構設定。'],
+['tukuyomi.png','Tukuyomi','Character','Design study','フードとマントの形状、武器のディテール。','兜帽、披風造型與武器細節。'],
+['work5.jpg','Classroom Set','Props','VRChat','教室の机と椅子、小物の3Dモデル。','教室桌椅與小物模型。','5507684'],
+['gate.jpg','Gate','World','Environment design','門と城壁の正面図と平面図。','城門與圍牆正面及平面設計圖。'],
+['work6.jpg','Drum Set','Props','VRChat','VRChat向けのドラムセット。','VRChat 爵士鼓組模型。','5506991']];
+works.push(['berry-cg.webp','SWEET BOMB','Game','Indie','自主開発のドット絵ブラウザゲーム。','獨立開發的像素網頁遊戲。'])
+works.push(['aw-pair.webp','ORBIT 01','Film','ACROWISE'])
+works.push(
+ ['print-tiger.webp','Tiger in Bloom','Graphic','Postcard','花の房と提灯の下に座る虎。赤と金でまとめた年賀状。','老虎坐在花串與燈籠下，紅底和金色花瓣呼應新年賀詞。'],
+ ['print-dragon.webp','Lucky Dragon','Graphic','Postcard','数字の曲線に龍の尾を重ねた年賀状。','讓龍尾沿著數字轉彎，把年份融進賀卡插畫。'],
+ ['print-bells.webp','Christmas Bells','Graphic','Postcard','リボンからベル、ケーキへと視線をつなぐクリスマスカード。','從緞帶、金鈴到蛋糕，沿著直式卡片安排聖誕節圖案。'],
+ ['print-vet.webp','Pet Clinic','Graphic','Identity','動物病院の名刺から、動物たちを描いたシンボルを抜粋。','動物醫院名片的識別細節，以貓、兔子與狗圍繞醫療符號。'])
+const editionMap=new Map([['gate.jpg',gateEdition]])
+for(const book of editions){
+ const cover=thumb(book.images[0])
+ works.push([cover,book.title,book.cat,book.medium,book.ja,book.tw])
+ editionMap.set(cover,book)
+}
+works.push(['nightfall.webp','Nightfall','Motion','3D'])
+const dialog=$('dialog'),content=$('#content');
+function show(html){content.innerHTML=html;dialog.showModal();dialog.scrollTop=0}
+
+const hero=$('#hero'),canvas=$('#drone');
+let scene=null,index=0,focus=false;
+try{scene=buildStudio(THREE,canvas)}catch(e){hero.classList.add('static');console.warn(e)}
+const slides=[
+['ACROWISE　/　3D LAB','ORBIT 01','コンセプトスマートフォンを回転・分解。','旋轉與拆解原創概念手機。','3Dで見る','探索 3D'],
+['BACKGROUND ART','桜の坂道','春の街並みを描いた背景美術。','以春日街道為主題的場景美術。','作品を見る','查看作品'],
+['WORLD MODELING','五色屋「払暁」','株式会社HIKKY ｜ MyVket ルームモデル制作','HIKKY ｜ MyVket 房間模型製作','作品を見る','查看作品']];
+function select(n){
+ index=(n+3)%3;hero.dataset.slide=index;scene?.select(index);
+ canvas.tabIndex=index===0&&scene?0:-1;canvas.setAttribute('aria-hidden',String(canvas.tabIndex===-1));let [tag,title,jp,tw,act,act2]=slides[index];
+ $('.tag').textContent=tag;$('.caption h2').textContent=title;$('.caption p').textContent=zh?tw:jp;
+ $('#view').textContent=index===0&&!scene?(zh?'查看作品集':'作品一覧へ'):zh?act2:act;
+ if(!scene&&!index)$('.caption p').textContent=zh?'原創概念手機設計。':'オリジナルのスマートフォン。';
+ $('.counter b').textContent='0'+(index+1);$('.counter i').style.transform='translateX('+index*100+'%)';
+ $('.hint').hidden=!scene||index===2;$('.hint span').textContent=index?'':zh?'拖曳旋轉':'ドラッグで回転';
+ $('#wire').textContent=zh?'網格':'グリッド';$('#explode').textContent=zh?'拆解':'分解';$('#reset').textContent=zh?'重設':'リセット';
+ $('#pause').textContent=scene?.paused?'▶':'Ⅱ';$('#pause').setAttribute('aria-label',scene?.paused?'Play':'Pause')
+}
+function reset(){scene?.reset();scene?.wire(false);scene?.paint(0);$('#wire').setAttribute('aria-pressed','false');$('#explode').setAttribute('aria-pressed','false');all('#finishes button').forEach((b,i)=>b.setAttribute('aria-pressed',!i))}
+function inspect(v){focus=v;hero.classList.toggle('focus',v);$('.panel').hidden=!v;scene?.focus(v);if(v){canvas.focus({preventScroll:true});hero.scrollIntoView()}else{reset();$('#view').focus({preventScroll:true})}}
+$('#prev').onclick=()=>select(index-1);$('#next').onclick=()=>select(index+1);
+$('#pause').onclick=()=>{scene.pause();select(index)}
+$('#view').onclick=()=>index?detail(works[index-1]):scene?inspect(true):location.hash='works';
+$('#exit').onclick=()=>inspect(false);$('#reset').onclick=reset;
+for(let action of ['wire','explode']){let b=$('#'+action);b.onclick=()=>{let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);scene[action](on)}}
+all('#finishes button').forEach((b,i)=>b.onclick=()=>{scene.paint(i);all('#finishes button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
+const tabs={Selected:['厳選','精選'],All:['すべて','全部'],'2D':['2D','2D'],'3D':['3D','3D'],Graphic:['グラフィック','平面設計'],Client:['制作実績','實績']};
+const models=new Set(['aw-pair.webp','work12.png','work11.png','work13.png','work2.jpg','work5.jpg','work6.jpg']);
+const media=w=>models.has(w[0])||w[3]==='3D'?'3D':'2D';
+const matches=(w,key)=>key==='Selected'?[23,26,21,13,18,19,0,1,20,4,5,12].includes(works.indexOf(w)):key==='All'||media(w)===key||(key==='Client'&&w[3]==='HIKKY')||key===w[2];
+function label(w){
+ const [img,,cat,credit]=w;
+ if(cat==='Motion')return '3D　/　ANIMATION　00:24';if(credit==='3D')return '3D　/　'+(zh?'模型製作':'モデリング');if(credit==='2D')return '2D　/　'+(zh?'插畫與設定':'イラスト・設定');if(cat==='Graphic')return '2D　/　'+(credit==='Identity'?(zh?'名片識別':'名刺デザイン'):(zh?'賀卡插畫':'ポストカード'));if(cat==='Film')return '3D　/　CG FILM + WEBGL';if(cat==='Game')return zh?'2D　/　獨立開發':'2D　/　自主開発';const kind=credit==='HIKKY'?(img==='work13.png'?['アバター・背景','角色與場景']:['ルームモデル','空間建模']):cat==='Props'?['自社商品','自有商品']:cat==='Character'?['キャラクター設定','角色設定']:img==='gate.jpg'?['建築設定','建築設定']:['背景美術','背景美術'];
+ return [media(w),kind[+zh],credit==='HIKKY'?'HIKKY':w[6]?'VRChat':''].filter(Boolean).join('　/　')
+}
+function applyFilter(key){
+ filter=key;
+ for(let b of all('.filters button')){
+  const id=b.dataset.key;
+  b.setAttribute('aria-pressed',id===key);
+  b.innerHTML=tabs[id][+zh]+'<span>'+works.filter(w=>matches(w,id)).length+'</span>'
+ }
+ let link=document.querySelector('#artLink')
+ if(!link){link=document.createElement('a');link.id='artLink';$('#grid').before(link)}
+ link.hidden=key!=='3D';link.href=zh?'3d-zh.html':'3d.html';link.textContent=zh?'探索 3D 作品專頁　↗':'3D 作品の特集を見る　↗'
+ render()
+}
+for(let key of Object.keys(tabs)){
+ let b=document.createElement('button');b.dataset.key=key;b.setAttribute('aria-controls','grid');b.onclick=()=>applyFilter(key);$('.filters').append(b)
+}
+function detail(item){const [img,title,cat,credit,jp,tw,id]=item;
+if(cat==='Motion'){playNight();return}
+if(editionMap.has(img)){browseEdition(editionMap.get(img));return}
+if(cat==='Film'){location.href=zh?'3d-zh.html':'3d.html';return}
+if(cat==='Game'){location.hash='indie';$('#indie').scrollIntoView();return}
+if(cat==='Graphic'){
+ show('<div class="printView"><img alt="'+title+'" src="assets/'+img+'"></div><article><h3>'+title+'</h3><p>'+label(item)+'<br>'+(zh?tw:jp)+'</p><a target="_blank" rel="noopener" href="assets/'+img+'">'+(zh?'放大作品':'拡大表示')+'　↗</a></article>')
+ return
+}
+let url=cat==='Game'?'game/tools/sweet-bomb-11/play.html':id?'https://acrowisejapan.booth.pm/items/'+id:credit==='HIKKY'?'https://acro-wise.com/works/':'assets/'+img;
+show('<img src="assets/'+img+'" alt="'+title+'"><article><h3>'+title+'</h3><p>'+label(item)+'<br>'+(zh?tw:jp)+'</p><a target="_blank" rel="noopener" href="'+url+'">'+(cat==='Game'?(zh?'立即試玩開發版':'開発版を遊ぶ'):id?'BOOTH':credit==='HIKKY'?'ACROWISE Works':zh?'查看原圖':'原寸で見る')+' ↗</a></article>')
+}
+const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.remove('wait');reveal.unobserve(entry.target)}
+}),{rootMargin:'50px'});
+function render(){
+ reveal.disconnect();
+ $('#grid').replaceChildren();
+ for(const i of [23,26,21,13,18,19,0,1,20,4,5,12,14,15,16,3,2,7,8,17,10,6,9,11,22,24,25]){const item=works[i];const [img,title,cat,credit]=item;
+ if(!matches(item,filter))continue;
+ const btn=document.createElement('button');btn.className='card';btn.dataset.cat=cat;
+ btn.innerHTML='<span class="frame '+cat+(img==='gate.jpg'?' sheet':'')+'"><img loading="lazy" src="assets/'+img+'" alt=""></span><strong>'+title+'</strong><small>'+label(item)+'</small>';
+ if(editionMap.has(img)){
+ const book=editionMap.get(img)
+ btn.classList.add('edition')
+ if(book.images.length>1)btn.querySelector('strong').insertAdjacentHTML('beforeend','<em> [ 0'+book.images.length+' ]</em>')
+}
+if(i===23||i===26)featurePanel(btn,i===23?'bike':'movie')
+ else if(editionMap.get(img)?.images.length>1)compose(btn,editionMap.get(img))
+ btn.onclick=()=>detail(item);$('#grid').append(btn)
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){btn.classList.add('wait');reveal.observe(btn);btn.onfocus=()=>btn.classList.remove('wait')}
+ }
+ const heading=$('#works h2');
+ heading.firstChild.textContent=({World:zh?'場景':'背景',Character:zh?'角色':'キャラクター',Props:zh?'道具':'小物'})[filter]||'Works';
+ $('sup').textContent=$('#grid').childElementCount
+}
+const svc=[
+['Character & Motion','キャラクターデザイン、3Dモデリング、リギング、モーション制作、Spineを使った2Dアニメーション。','角色設定、3D 建模、骨架綁定、動作製作與 Spine 2D 動畫。','Character'],
+['Environment & VR','ゲームの背景美術や3D空間、バーチャルイベントのブース、MyVketのルームモデルを制作します。','遊戲場景美術、3D 空間、虛擬展場及 MyVket 房間模型。','World'],
+['Props & Accessories','ゲームの小物や楽器、VRChat向けのアクセサリーを制作します。','遊戲道具、樂器及 VRChat 飾品建模。','Props'],
+['Film & VFX','3DCG映像や広告映像のライティング、エフェクト、コンポジットに対応します。','3DCG 影片與廣告的燈光、特效及後期合成。',null]];
+function services(){
+let open=[...all('details')].map(x=>x.open);
+$('#list').innerHTML=svc.map(([name,jp,tw,cat],i)=>'<details '+((open[i]??!i)?'open':'')+'><summary>'+name+'</summary><p>'+(zh?tw:jp)+'</p><button>'+(cat?zh?'查看相關作品':'関連作品を見る':zh?'聯絡我們':'制作の相談')+'　↗</button></details>').join('');
+all('details button').forEach((b,i)=>b.onclick=()=>{let cat=svc[i][3];if(cat){applyFilter(cat);$('#works').scrollIntoView()}else $('#contact').scrollIntoView()})
+}
+
+$('#lang').onclick=()=>{zh=!zh;document.documentElement.lang=zh?'zh-Hant':'ja';$('#lang').textContent=zh?'日本語':'繁中';all('[data-zh]').forEach(el=>{el.dataset.ja??=el.textContent;el.textContent=zh?el.dataset.zh:el.dataset.ja});services();applyFilter(filter);select(index);menu(false)}
+$('#ident').onclick=()=>show('<video autoplay muted controls playsinline aria-label="ACROWISE ident" src="assets/ident.mp4"></video>')
+$('#close').onclick=()=>dialog.close();dialog.onclose=()=>content.replaceChildren();dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+function menu(open){$('header').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').firstChild.textContent=open?'Close ':'Menu '}
+$('#menu').onclick=()=>menu(!$('header').classList.contains('open'))
+all('header a').forEach(a=>a.addEventListener('click',()=>{menu(false);if(focus)inspect(false)}))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){menu(false);if(focus)inspect(false)}})
+
+
+document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)})
+applyFilter('Selected');services();select(0);reset()
+const query=new URLSearchParams(location.search)
+if(query.get('lang')==='zh')$('#lang').click()
+if(query.get('type')==='3D')applyFilter('3D')
+
+
+
+
+const movie=$('.movie video')
+function playTab(i){
+ const buttons=all('.movie button')
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ movie.pause();movie.controls=i!==2;movie.poster=i===2?'assets/room.png':i===1?'game/tools/sweet-bomb-11/city13/input/city13-1-first.png':'assets/sweet.png'
+ if(i===2){movie.removeAttribute('src');movie.load();return}
+ movie.src=i?'game/tools/sweet-bomb-11/city13/cut1.mp4':'assets/sweet.mp4';movie.play().catch(()=>{})
+}
+all('.movie button').forEach((b,i)=>b.onclick=()=>playTab(i))
+movie.onended=()=>{let m=movie.src.match(/cut([1-3])[.]mp4/);if(m){movie.src=movie.src.replace(m[0],'cut'+(+m[1]+1)+'.mp4');movie.play().catch(()=>{})}}

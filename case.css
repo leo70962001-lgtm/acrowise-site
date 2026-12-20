@@ -1,0 +1,91 @@
+html{scroll-behavior:smooth}
+.casebook{--g:1.5vw;background:white;color:#191919;font:400 clamp(12px,1.15vw,18px)/1.2 Arial,sans-serif;padding:0 var(--g);letter-spacing:-.015em}
+.guide{position:sticky;top:var(--g);height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);mix-blend-mode:difference;color:white;z-index:6;pointer-events:none}
+.guide img{width:1.35em;filter:brightness(0) invert(1)}
+.guide a{pointer-events:auto;display:block;width:max-content;color:white;position:relative}
+.guide>div a[aria-current]:before,.guide>div a:hover:before{content:'[ › ]';position:absolute;right:calc(100% + 1.35em);white-space:nowrap}
+.guide>div:has(a:hover) a:not(:hover):before{display:none}
+#intro{padding:clamp(130px,13vw,300px) 0 9vw}
+.casebook h1{white-space:normal;font:400 clamp(22px,2.55vw,62px)/1.38 Arial,sans-serif;margin:0 8% 8vw calc(50% + var(--g)/2);color:#818181;letter-spacing:-.03em}
+.casebook b{color:#1d1d1d;font-weight:400}
+.spec,.spread,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.spec{color:#666;line-height:1.8;margin-top:5vw;font-size:.94em}
+.spec>div{position:relative}
+.sign{position:absolute;right:calc(100% + 1.35em);color:#222}
+.spread,.panorama{margin-bottom:var(--g);scroll-margin-top:8vw}
+.plate{aspect-ratio:1;background:#132028;overflow:hidden;border-radius:3px}
+.plate img{display:block;width:100%;height:100%;object-fit:cover}
+.panorama .plate{aspect-ratio:2}
+.first .plate:first-child{width:65%}
+.note{display:flex;align-items:start;flex-direction:column}
+.casebook h2,.casebook .note button,.casebook .note a{font:inherit;letter-spacing:inherit;margin:0 0 1.4em;color:#171717}
+.casebook .note p{margin:0 0 1.3em;color:#626262;max-width:23em;font-size:1.12em;line-height:1.7}
+.casebook .note a:hover,.casebook button:hover,#credits a:hover{opacity:.6;color:inherit}
+.duo{margin-top:auto;width:100%}
+#how .note{padding:5vw 0 0 17vw}
+#outcome,#credits{padding:10vw 0;scroll-margin-top:3vw}
+#credits{line-height:1.55;margin-bottom:0}
+.casebook #lab{margin:0 calc(-1 * var(--g));scroll-margin-top:0;background:#16181e}
+#lab #controls button,#lab select,#lab #macroView{border-radius:2px}
+#lab #controls button[aria-pressed=true]{color:#151515;background:#fcfcfc}
+#lab small{color:#bbb}
+#lab #stage{margin-top:1vw}
+#recent,#work,main>section:has(#props){background:white;margin:0;padding:5vw 1.5vw}
+#rooms,#props{grid-template-columns:repeat(3,1fr);gap:1.5vw}
+#rooms button:first-child{grid-column:auto}
+#rooms img,#props img{aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+#rooms strong,#props strong,#work h2,#props button,#work button,main>section:has(#props) h2{font-size:clamp(13px,1.2vw,20px);font-weight:400;color:#191919}
+footer#contact{background:white;color:#191919;padding:5vw 2vw;justify-content:space-between;font-size:13px}
+.cinema{position:fixed;inset:0;z-index:9999;background:#080808;color:white;animation:fade .45s ease-out;font:13px Arial}
+@keyframes fade{from{opacity:0}}
+.cinema .reel{object-fit:cover;cursor:pointer}
+.cinema .tools{position:absolute;inset:50% 1.6vw auto;transform:translateY(-50%);display:flex;align-items:center;gap:12px;transition:opacity .3s;text-shadow:0 1px 4px #000}
+.cinema button{color:white!important;padding:12px;font:inherit}
+.cinema .leave{position:absolute;left:50%;bottom:1.5vw;transform:translateX(-50%);font-size:20px}
+.cinema input{flex:1;min-width:0;appearance:none;background:linear-gradient(to right,white var(--pos),#ffffff70 var(--pos)) center/100% 2px no-repeat;height:32px;cursor:pointer}
+.cinema input::-webkit-slider-thumb{appearance:none;background:white;width:7px;height:7px;border-radius:50%}
+.cinema.quiet .tools:not(:focus-within){opacity:0}
+@media(max-width:700px){
+.casebook{--g:3.7vw;font-size:12px}
+.casebook h1{margin:0 0 15vw;font-size:5.05vw;line-height:1.52}
+.spec{line-height:1.5;font-size:10px;margin-top:10vw}
+#intro{padding:125px 0 16vw}
+.first .plate:first-child{width:100%;aspect-ratio:1.75}
+#why .note p,#how .note p,#outcome .note p{font-size:13px}
+#why .note,#how .note{display:contents}
+#why .plate:first-child:not(.duo *),#how>.plate,.duo{grid-column:1/-1}
+#why h2,#how h2{grid-row:1;grid-column:2}
+#why .note p,#how .note p,#how button{grid-column:2;margin:0 0 1em}
+#why>.plate,#how>.plate{grid-row:5}
+#how h2,#why h2{margin:18px 0 0}
+#why,#how,#outcome,#credits{scroll-margin-top:110px}
+#credits{font-size:10px}
+#rooms,#props{grid-template-columns:1fr 1fr;gap:4vw}
+#work,#recent,main>section:has(#props){padding:9vw 4vw}
+.cinema .reel{object-fit:contain}
+footer#contact{gap:10px;font-size:11px;padding:10vw 4vw}
+}
+@media(prefers-reduced-motion:no-preference){
+.plate.wait img{filter:blur(16px);transform:scale(1.095)}
+.plate img{transition:transform 1.2s cubic-bezier(.2,.6,.1,1),filter .75s}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinema{animation:none}}
+.casebook h1 span{color:inherit}
+.casebook h1 b span{color:#161616}
+.sign{white-space:nowrap}
+#why,#how{scroll-margin-top:max(108px,10vw)}
+#work #recent{display:block;padding:0;margin:0;border:0}
+#work #recent img{aspect-ratio:4/5}
+#work #recent strong{display:block;margin-top:.8em}
+#lab .intro h2{color:white;font:400 clamp(22px,2.5vw,45px)/1.1 Arial}
+.casebook #lab #macroView{background:#eee;color:#161616}
+.casebook #lab #macroView:hover{opacity:.85}
+@media(prefers-reduced-motion:reduce){.cover .transport .freeze{display:none}}
+@media(max-width:700px){#why,#how,#credits,#outcome{scroll-margin-top:106px}#outcome{padding-bottom:25vw}}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+ .panorama .plate:not(.wait) img{animation:glide linear both;animation-timeline:view();animation-range:entry 0% exit 100%;transition:filter .7s}
+ @keyframes glide{from{transform:scale(1.14) translateX(-5%)}to{transform:scale(1.14) translateX(5%)}}
+ }
+}
+
