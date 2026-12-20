@@ -62,7 +62,7 @@ $('#view').onclick=()=>index?detail(works[index-1]):scene?inspect(true):location
 $('#exit').onclick=()=>inspect(false);$('#reset').onclick=reset;
 for(let action of ['wire','explode']){let b=$('#'+action);b.onclick=()=>{let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);scene[action](on)}}
 all('#finishes button').forEach((b,i)=>b.onclick=()=>{scene.paint(i);all('#finishes button').forEach(x=>x.setAttribute('aria-pressed',x===b))})
-const tabs={Selected:['厳選','精選'],All:['すべて','全部'],'2D':['2D','2D'],'3D':['3D','3D'],Graphic:['グラフィック','平面設計'],Client:['制作実績','實績']};
+const tabs={Selected:['厳選','精選'],All:['すべて','全部'],'2D':['2D','2D'],'3D':['3D','3D'],Client:['制作実績','實績']};
 const models=new Set(['aw-pair.webp','work12.png','work11.png','work13.png','work2.jpg','work5.jpg','work6.jpg']);
 const media=w=>models.has(w[0])||w[3]==='3D'?'3D':'2D';
 const matches=(w,key)=>key==='Selected'?[23,26,18,0,1].includes(works.indexOf(w)):key==='All'||media(w)===key||(key==='Client'&&w[3]==='HIKKY')||key===w[2];
@@ -105,7 +105,7 @@ function render(){
  reveal.disconnect();
  $('#grid').replaceChildren();
  for(const i of [23,26,21,13,18,19,0,1,20,4,5,12,14,15,16,3,2,7,8,17,10,6,9,11,22,24,25]){const item=works[i];const [img,title,cat,credit]=item;
- if(!matches(item,filter))continue;
+ if(cat==='Graphic'||!matches(item,filter))continue;
  const btn=document.createElement('button');btn.className='card';btn.dataset.cat=cat;
  btn.innerHTML='<span class="frame '+cat+(img==='gate.jpg'?' sheet':'')+'"><img loading="lazy" src="assets/'+img+'" alt=""></span><strong>'+title+'</strong><small>'+label(item)+'</small>';
  if(editionMap.has(img)){
