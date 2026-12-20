@@ -1,31 +1,9 @@
 html{scroll-behavior:smooth}
-.casebook{--g:1.5vw;background:white;color:#191919;font:400 clamp(12px,1.15vw,18px)/1.2 Arial,sans-serif;padding:0 var(--g);letter-spacing:-.015em}
 .guide{position:sticky;top:var(--g);height:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);mix-blend-mode:difference;color:white;z-index:6;pointer-events:none}
 .guide img{width:1.35em;filter:brightness(0) invert(1)}
 .guide a{pointer-events:auto;display:block;width:max-content;color:white;position:relative}
 .guide>div a[aria-current]:before,.guide>div a:hover:before{content:'[ › ]';position:absolute;right:calc(100% + 1.35em);white-space:nowrap}
 .guide>div:has(a:hover) a:not(:hover):before{display:none}
-#intro{padding:clamp(130px,13vw,300px) 0 9vw}
-.casebook h1{white-space:normal;font:400 clamp(22px,2.55vw,62px)/1.38 Arial,sans-serif;margin:0 8% 8vw calc(50% + var(--g)/2);color:#818181;letter-spacing:-.03em}
-.casebook b{color:#1d1d1d;font-weight:400}
-.spec,.spread,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
-.spec{color:#666;line-height:1.8;margin-top:5vw;font-size:.94em}
-.spec>div{position:relative}
-.sign{position:absolute;right:calc(100% + 1.35em);color:#222}
-.spread,.panorama{margin-bottom:var(--g);scroll-margin-top:8vw}
-.plate{aspect-ratio:1;background:#132028;overflow:hidden;border-radius:3px}
-.plate img{display:block;width:100%;height:100%;object-fit:cover}
-.panorama .plate{aspect-ratio:2}
-.first .plate:first-child{width:65%}
-.note{display:flex;align-items:start;flex-direction:column}
-.casebook h2,.casebook .note button,.casebook .note a{font:inherit;letter-spacing:inherit;margin:0 0 1.4em;color:#171717}
-.casebook .note p{margin:0 0 1.3em;color:#626262;max-width:23em;font-size:1.12em;line-height:1.7}
-.casebook .note a:hover,.casebook button:hover,#credits a:hover{opacity:.6;color:inherit}
-.duo{margin-top:auto;width:100%}
-#how .note{padding:5vw 0 0 17vw}
-#outcome,#credits{padding:10vw 0;scroll-margin-top:3vw}
-#credits{line-height:1.55;margin-bottom:0}
-.casebook #lab{margin:0 calc(-1 * var(--g));scroll-margin-top:0;background:#16181e}
 #lab #controls button,#lab select,#lab #macroView{border-radius:2px}
 #lab #controls button[aria-pressed=true]{color:#151515;background:#fcfcfc}
 #lab small{color:#bbb}
@@ -57,34 +35,16 @@ footer#contact{background:white;color:#191919;padding:5vw 2vw;justify-content:sp
 .cinema input::-webkit-slider-thumb{appearance:none;background:white;width:7px;height:7px;border-radius:50%}
 .cinema.quiet .tools:not(:focus-within){opacity:0}
 @media(max-width:700px){
-.casebook{--g:3.7vw;font-size:12px}
-.casebook h1{margin:0 0 15vw;font-size:5.05vw;line-height:1.52}
-.spec{line-height:1.5;font-size:10px;margin-top:10vw}
-#intro{padding:125px 0 16vw}
-.first .plate:first-child{width:100%;aspect-ratio:1.75}
-#why .note p,#how .note p,#outcome .note p{font-size:13px}
-#why .note,#how .note{display:contents}
-#why .plate:first-child:not(.duo *),#how>.plate,.duo{grid-column:1/-1}
-#why h2,#how h2{grid-row:1;grid-column:2}
-#why .note p,#how .note p,#how button{grid-column:2;margin:0 0 1em}
-#why>.plate,#how>.plate{grid-row:5}
-#how h2,#why h2{margin:18px 0 0}
-#why,#how,#outcome,#credits{scroll-margin-top:110px}
-#credits{font-size:10px}
 #rooms,#props{grid-template-columns:1fr 1fr;gap:4vw}
 #work,#recent,main>section:has(#props){padding:9vw 4vw}
 .cinema .reel{object-fit:contain}
 footer#contact{gap:10px;font-size:11px;padding:10vw 4vw}
 }
 @media(prefers-reduced-motion:no-preference){
-.plate.wait img{filter:blur(16px);transform:scale(1.095)}
-.plate img{transition:transform 1.2s cubic-bezier(.2,.6,.1,1),filter .75s}
+.plate.wait img{opacity:.5}
+.plate img{transition:opacity .35s}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinema{animation:none}}
-.casebook h1 span{color:inherit}
-.casebook h1 b span{color:#161616}
-.sign{white-space:nowrap}
-#why,#how{scroll-margin-top:max(108px,10vw)}
 #work #recent{display:block;padding:0;margin:0;border:0}
 #work #recent img{aspect-ratio:4/5}
 #work #recent strong{display:block;margin-top:.8em}
@@ -92,12 +52,70 @@ footer#contact{gap:10px;font-size:11px;padding:10vw 4vw}
 .casebook #lab #macroView{background:#eee;color:#161616}
 .casebook #lab #macroView:hover{opacity:.85}
 @media(prefers-reduced-motion:reduce){.cover .transport .freeze{display:none}}
-@media(max-width:700px){#why,#how,#credits,#outcome{scroll-margin-top:106px}#outcome{padding-bottom:25vw}}
-@media(prefers-reduced-motion:no-preference){
- @supports(animation-timeline:view()){
- .panorama .plate:not(.wait) img{animation:glide linear both;animation-timeline:view();animation-range:entry 0% exit 100%;transition:filter .7s}
- @keyframes glide{from{transform:scale(1.14) translateX(-5%)}to{transform:scale(1.14) translateX(5%)}}
- }
+.cinema .reel{background:#080808}
+
+.casebook{
+ --g:clamp(16px,2vw,42px);--bar:clamp(56px,5vw,80px);
+ --type:clamp(13px,1.1vw,17px);--space:clamp(48px,6vw,118px);
+ font:400 var(--type)/1.6 Arial,sans-serif;letter-spacing:0;
+ color:#1b1b1b;background:white;padding:0 var(--g)
+}
+.casebook .guide{
+ top:0;height:var(--bar);margin:0 calc(-1 * var(--g));padding:0 var(--g);
+ align-items:center;grid-template-columns:repeat(2,minmax(0,1fr));
+ mix-blend-mode:normal;background:#fff;color:#171717;border-bottom:1px solid #dedede;
+ pointer-events:auto;z-index:10
+}
+.casebook .guide a{color:inherit;line-height:1.2;padding:12px 0}
+.casebook .guide a:before{display:none}
+.casebook .guide img{display:block;width:21px;filter:grayscale(1) brightness(.3)}
+.casebook .guide>div{display:flex;justify-content:space-between;align-items:center}
+.casebook .guide a:is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:6px}
+.casebook :is(#intro,#why,#how,#outcome,#credits,#lab){scroll-margin-top:calc(var(--bar) + var(--g))}
+#intro{padding:var(--space) 0}
+.casebook h1{
+ white-space:normal;font:400 clamp(24px,2.5vw,52px)/1.45 Arial,sans-serif;
+ letter-spacing:-.025em;margin:0 0 var(--space) calc(50% + var(--g)/2);max-width:21em;color:#555
+}
+.casebook h1 span{color:inherit}
+.casebook b{color:#151515;font-weight:400}
+.spec,.spread,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.casebook dl{display:grid;grid-template-columns:36% 1fr;gap:.65em 1em;margin:0}
+.casebook dt{color:#616161}
+.casebook dd{margin:0}
+.spread,.panorama{margin-bottom:var(--g)}
+.plate{aspect-ratio:1;background:#132028;overflow:hidden;border-radius:2px}
+.plate img{display:block;width:100%;height:100%;object-fit:cover}
+.panorama .plate{aspect-ratio:2}
+.note{display:flex;flex-direction:column;align-items:start}
+.casebook h2,.casebook .note a,.casebook .note button{font:inherit;letter-spacing:0;color:#171717;margin:0 0 1.2em}
+.casebook .note p{color:#494949;max-width:28em;font:400 clamp(15px,1.2vw,19px)/1.8 Arial,sans-serif;margin:0 0 1em}
+.duo{margin-top:auto;padding-top:var(--g);width:100%}
+#why .note,#how .note{padding-top:var(--g)}
+#how .note{align-self:center}
+#outcome,#credits{padding:var(--space) 0;margin-bottom:0}
+#credits a{display:inline-block;margin-top:2em}
+.casebook .note a:hover,.casebook .note button:hover,#credits a:hover{color:#555;text-decoration:underline}
+.casebook #lab{margin:0 calc(-1 * var(--g));background:#16181e}
+@media(max-width:900px){
+ .casebook .guide{grid-template-columns:auto minmax(0,1fr);gap:6vw}
+ .casebook .guide>div{justify-self:end;width:min(100%,500px)}
+ .casebook h1{margin-left:0}
+ .spec,#credits{grid-template-columns:1fr 2fr}
+}
+@media(max-width:700px){
+ .casebook .guide{gap:4vw;font-size:clamp(10px,2.8vw,13px)}
+ .casebook .guide img{width:17px}
+ .casebook .spec,.casebook #credits,.casebook #why,.casebook #how,.casebook #outcome{grid-template-columns:1fr}
+ .casebook h2{margin:0}
+ .casebook dl{grid-template-columns:33% 1fr}
+ #why .note,#how .note{padding:22px 0 0;gap:14px}
+ .casebook .note p,.casebook .note a,.casebook .note button{margin:0;max-width:none}
+ #why .note{grid-row:1}
+ .duo{padding-top:0}
+ .casebook #lab{scroll-margin-top:var(--bar)}
 }
 
-.cinema .reel{background:#080808}
+.casebook #intro{scroll-margin-top:var(--bar)}
+.casebook h1{ text-wrap:balance }
+.casebook .note p{text-wrap:pretty}
