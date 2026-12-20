@@ -27,6 +27,10 @@ for(const book of editions){
  editionMap.set(cover,book)
 }
 works.push(['nightfall.webp','Nightfall','Motion','3D'])
+const classroomWorld=works.push(['classroom-x.jpg','ClassRoom','VRChat','3D',
+ '放課後の教室。帰ろうとしても、同じ場所に戻ってしまう。古い本を開くと、窓の外はもう夜。懐中電灯を手に、教室を探索しよう。',
+ '午後，你在空無一人的教室醒來。每次推門離開，都會回到原地。翻開一本舊書，窗外已是深夜。拿起手電筒，找找教室裡藏著什麼。',
+ 'https://vrchat.com/home/world/wrld_fd1fcdfe-54d2-4255-adc8-9101d2154f1c/info'])-1
 const dialog=$('dialog'),content=$('#content');
 function show(html){
  content.innerHTML=html
@@ -68,6 +72,7 @@ const media=w=>models.has(w[0])||w[3]==='3D'?'3D':'2D';
 const matches=(w,key)=>key==='Selected'?[23,26,18,0,1].includes(works.indexOf(w)):key==='All'||media(w)===key||(key==='Client'&&w[3]==='HIKKY')||key===w[2];
 function label(w){
  const [img,,cat,credit]=w;
+ if(cat==='VRChat')return '3D　/　VRChat World'
  if(cat==='Motion')return '3D　/　ANIMATION　00:24';if(credit==='3D')return '3D　/　'+(zh?'模型製作':'モデリング');if(credit==='2D')return '2D　/　'+(zh?'插畫與設定':'イラスト・設定');if(cat==='Graphic')return '2D　/　'+(credit==='Identity'?(zh?'名片識別':'名刺デザイン'):(zh?'賀卡插畫':'ポストカード'));if(cat==='Film')return '3D　/　CG FILM + WEBGL';if(cat==='Game')return zh?'2D　/　獨立開發':'2D　/　自主開発';const kind=credit==='HIKKY'?(img==='work13.png'?['アバター・背景','角色與場景']:['ルームモデル','空間建模']):cat==='Props'?['自社商品','自有商品']:cat==='Character'?['キャラクター設定','角色設定']:img==='gate.jpg'?['建築設定','建築設定']:['背景美術','背景美術'];
  return [media(w),kind[+zh],credit==='HIKKY'?'HIKKY':w[6]?'VRChat':''].filter(Boolean).join('　/　')
 }
@@ -87,6 +92,10 @@ for(let key of Object.keys(tabs)){
  let b=document.createElement('button');b.dataset.key=key;b.setAttribute('aria-controls','grid');b.onclick=()=>applyFilter(key);$('.filters').append(b)
 }
 function detail(item){const [img,title,cat,credit,jp,tw,id]=item;
+if(cat==='VRChat'){
+ show(`<img src="assets/${img}" alt="${title}"><article class="vrcInfo"><h3>${title}</h3><p>${label(item)}　/　${zh?'世界作者':'作者'}　柊莉hiiri</p><p>${zh?tw:jp}</p><a href="${id}" target="_blank" rel="noopener">${zh?'在 VRChat 開啟世界':'VRChat でワールドを開く'}　↗</a><a href="https://x.com/ACRO_WISE/status/1853756646838993177" target="_blank" rel="noopener">${zh?'X 原文':'X の投稿'}　↗</a></article>`)
+ return
+}
 if(cat==='Motion'){playNight();return}
 if(editionMap.has(img)){browseEdition(editionMap.get(img));return}
 if(cat==='Film'){location.href=zh?'3d-zh.html':'3d.html';return}
@@ -104,7 +113,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
 function render(){
  reveal.disconnect();
  $('#grid').replaceChildren();
- for(const i of [23,26,21,13,18,19,0,1,20,4,5,12,14,15,16,3,2,7,8,17,10,6,9,11,22,24,25]){const item=works[i];const [img,title,cat,credit]=item;
+ for(const i of [23,26,classroomWorld,21,13,18,19,0,1,20,4,5,12,14,15,16,3,2,7,8,17,10,6,9,11,22,24,25]){const item=works[i];const [img,title,cat,credit]=item;
  if(cat==='Graphic'||!matches(item,filter))continue;
  const btn=document.createElement('button');btn.className='card';btn.dataset.cat=cat;
  btn.innerHTML='<span class="frame '+cat+(img==='gate.jpg'?' sheet':'')+'"><img loading="lazy" src="assets/'+img+'" alt=""></span><strong>'+title+'</strong><small>'+label(item)+'</small>';
@@ -197,3 +206,11 @@ function playTab(i){
 }
 all('.movie button').forEach((b,i)=>b.onclick=()=>playTab(i))
 movie.onended=()=>{let m=movie.src.match(/cut([1-3])[.]mp4/);if(m){movie.src=movie.src.replace(m[0],'cut'+(+m[1]+1)+'.mp4');movie.play().catch(()=>{})}}
+
+if(query.get('work')==='classroom'){
+ applyFilter('3D')
+ const card=$('#grid [data-cat=VRChat]')
+ card.focus({preventScroll:true})
+ card.scrollIntoView({block:'center',behavior:'instant'})
+ detail(works[classroomWorld])
+}

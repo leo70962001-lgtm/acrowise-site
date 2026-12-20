@@ -232,3 +232,7 @@ footer#contact>a{background:none;padding:0 0 5px;border-radius:0;border-bottom:1
 }
 #clips .movie{container-type:inline-size;width:min(100%,100svh);margin-inline:auto}
 #clips .movie video[controls]:not(:fullscreen){display:block;width:100%;height:calc(56.25cqw + 58px);max-height:none;object-fit:contain;object-position:center top;background:#131313}
+
+#grid .card[data-cat="VRChat"] .frame{aspect-ratio:4/3}
+#grid .card[data-cat="VRChat"] .frame img{object-fit:contain}
+#content .vrcInfo a{display:inline-block;margin:14px 24px 0 0;padding:10px 0;white-space:nowrap}
