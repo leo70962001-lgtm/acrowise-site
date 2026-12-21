@@ -1,7 +1,8 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 let zh=false,filter='All';
+const summerBook={title:'Summer Festival',medium:'2D',layout:'expressions',images:['berry','honey','yoru','yukino'].map(n=>'../game/tools/sweet-bomb-11/wardrobe/v2/'+n+'-outfit-yukata.png'),ja:'『SWEET BOMB』の浴衣デザイン。4人の髪色に合わせ、浴衣の柄と帯の配色を変えました。',tw:'《SWEET BOMB》浴衣設計。四位角色各有一套花紋與配色，腰帶也隨髮色變化。'}
 const works=[
-['evening-s.webp','Evening Crossing','World','Background art','電車が橋を渡る夕暮れの街。『SWEET BOMB』のオープニング背景。','電車穿過河上的鐵橋，沿岸的燈光逐一亮起。《SWEET BOMB》序章背景。'],
+[thumb(summerBook.images[0]),summerBook.title,'Character','2D',summerBook.ja,summerBook.tw],
 ['work12.png','MyVket — 五色屋「払暁」','World','HIKKY','和室のルームモデルを制作しました。','和室空間模型製作。'],
 ['sphinx.png','Sphinx','Character','Design study','クリーチャーの正面・側面と装飾、表面素材の設定。','生物正面、側面、裝飾與表面材質設定。'],
 [thumb(berryBook.images[0]),berryBook.title,'Character','2D',berryBook.ja,berryBook.tw],
@@ -20,7 +21,7 @@ works.push(
  ['print-dragon.webp','Lucky Dragon','Graphic','Postcard','数字の曲線に龍の尾を重ねた年賀状。','讓龍尾沿著數字轉彎，把年份融進賀卡插畫。'],
  ['print-bells.webp','Christmas Bells','Graphic','Postcard','リボンからベル、ケーキへと視線をつなぐクリスマスカード。','從緞帶、金鈴到蛋糕，沿著直式卡片安排聖誕節圖案。'],
  ['print-vet.webp','Pet Clinic','Graphic','Identity','動物病院の名刺から、動物たちを描いたシンボルを抜粋。','動物醫院名片的識別細節，以貓、兔子與狗圍繞醫療符號。'])
-const editionMap=new Map([['gate.jpg',gateEdition],[thumb(berryBook.images[0]),berryBook]])
+const editionMap=new Map([[thumb(summerBook.images[0]),summerBook],['gate.jpg',gateEdition],[thumb(berryBook.images[0]),berryBook]])
 for(const book of editions){
  const cover=thumb(book.images[0])
  works.push([cover,book.title,book.cat,book.medium,book.ja,book.tw])
@@ -45,7 +46,7 @@ let scene=null,index=0,focus=false;
 
 const slides=[
 ['ACROWISE　/　3D LAB','ORBIT 01','コンセプトスマートフォンを回転・分解。','旋轉與拆解原創概念手機。','3Dで見る','探索 3D'],
-['BACKGROUND ART','Evening Crossing','夕暮れの街を描いた『SWEET BOMB』の背景。','《SWEET BOMB》序章的城市夕景。','作品を見る','查看作品'],
+['CHARACTER DESIGN',summerBook.title,summerBook.ja,summerBook.tw,'作品を見る','查看作品'],
 ['WORLD MODELING','五色屋「払暁」','株式会社HIKKY ｜ MyVket ルームモデル制作','HIKKY ｜ MyVket 房間模型製作','作品を見る','查看作品']];
 function select(n){
  index=(n+3)%3;hero.dataset.slide=index;scene?.select(index);
@@ -97,7 +98,6 @@ if(cat==='VRChat'){
  return
 }
 if(cat==='Studies'){browseEdition(studies);return}
-if(img==='evening-s.webp')img='../game/tools/sweet-bomb-11/city13/input/city13-1-first.png'
 if(editionMap.has(img)){browseEdition(editionMap.get(img));return}
 if(cat==='Film'){location.href=zh?'3d-zh.html':'3d.html';return}
 if(cat==='Game'){location.hash='indie';$('#indie').scrollIntoView();return}
@@ -136,7 +136,6 @@ function render(){
 }
 if(i===26)featurePanel(btn,'studies')
  else if(editionMap.get(img)?.layout)albumPanel(btn,editionMap.get(img))
- else if(img==='evening-s.webp')btn.classList.add('cityScene')
  else if(editionMap.get(img)?.images.length>1)compose(btn,editionMap.get(img))
  if(filter==='Selected'&&i!==23){
   for(const image of btn.querySelectorAll('img')){

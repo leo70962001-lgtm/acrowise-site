@@ -14,7 +14,7 @@ editions.find(b=>b.title==='Ondine').layout='diptych'
 const berryBook={title:'Berry Expressions',medium:'2D',layout:'expressions',images:['cheer','wonder','cry','proud'].map(n=>'../game/img/ex-berry-'+n+'.webp'),ja:'『SWEET BOMB』のベリー。喜び、驚き、涙、得意げなポーズ。',tw:'《SWEET BOMB》主角 Berry 的四種表情，從歡呼、驚訝、落淚到得意。'}
 const gateEdition={title:'Gate',medium:'2D',ja:'城門の正面と二方向の城壁。',tw:'城門正立面和兩側城牆的結構設計。',images:['gate.jpg','folio/wall1.webp','folio/wall2.webp']}
 const studies={title:'CG Studies',medium:'3D',images:['azure.webp','daylight.webp','spear.webp'],ja:'車体の反射、窓辺の光、槍を構える一瞬。',tw:'車身的倒影、窗邊的日光，以及長槍出手的瞬間。'}
-const thumb=f=>f.startsWith('../game/')?f:f.replace('.webp','-s.webp')
+const thumb=f=>f.endsWith('-outfit-yukata.png')?'folio/'+f.split('/').pop().replace('-outfit-yukata.png','-summer-s.webp'):f.startsWith('../game/')?f:f.replace('.webp','-s.webp')
 function browseEdition(book){
  const box=document.createElement('dialog'),zh=document.documentElement.lang==='zh-Hant'
  box.className='folioViewer'
