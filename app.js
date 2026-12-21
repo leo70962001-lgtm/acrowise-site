@@ -8,8 +8,8 @@ const works=[
 ['work11.png','MyVket — Trick or Treat','World','HIKKY','ハロウィンをテーマにしたルームモデルを制作しました。','萬聖節主題房間建模。'],
 ['work13.png','Virtual Market 2023 Summer','World','HIKKY','企業ブース内のアバターと背景モデルの制作に参加しました。','參與企業展位內的角色與背景模型製作。'],
 ['work2.jpg','Aviate','Props','VRChat','VRChat用サングラス。','VRChat 太陽眼鏡配件。','5967679'],
-['wraith.png','Wraith','Character','Design study','浮遊するキャラクターと武器の構造を示す設定画。','浮空角色與武器結構設定。'],
-['tukuyomi.png','Tukuyomi','Character','Design study','フードとマントの形状、武器のディテール。','兜帽、披風造型與武器細節。'],
+['../game/img/stand-yoru.webp','Yoru','Character','Design study','『SWEET BOMB』のヨル。銀のトレイにティーセットを載せた立ち絵。','《SWEET BOMB》角色立繪。Yoru 端著銀色托盤，準備為客人上茶。'],
+['../game/img/op-2.webp','Moonlit Hill','World','Background art','丘の上の小さな家と、遠くに広がる町の灯り。『SWEET BOMB』の背景美術。','《SWEET BOMB》場景美術。月光照亮山丘上的小屋，遠方的城鎮亮起點點燈火。'],
 ['work5.jpg','Classroom Set','Props','VRChat','教室の机と椅子、小物の3Dモデル。','教室桌椅與小物模型。','5507684'],
 ['gate.jpg','Gate','World','Environment design','門と城壁の正面図と平面図。','城門與圍牆正面及平面設計圖。'],
 ['work6.jpg','Drum Set','Props','VRChat','VRChat向けのドラムセット。','VRChat 爵士鼓組模型。','5506991']];
@@ -177,7 +177,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)
 applyFilter('Selected');services();select(0);reset()
 const query=new URLSearchParams(location.search)
 if(query.get('lang')==='zh')$('#lang').click()
-if(query.get('type')==='3D')applyFilter('3D')
+if(['2D','3D','All'].includes(query.get('type')))applyFilter(query.get('type'))
 
 
 

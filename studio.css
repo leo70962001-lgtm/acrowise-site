@@ -236,3 +236,14 @@ footer#contact>a{background:none;padding:0 0 5px;border-radius:0;border-bottom:1
 #grid .card[data-cat="VRChat"] .frame{aspect-ratio:4/3}
 #grid .card[data-cat="VRChat"] .frame img{object-fit:contain}
 #content .vrcInfo a{display:inline-block;margin:14px 24px 0 0;padding:10px 0;white-space:nowrap}
+
+#grid .card:nth-child(n) .frame:has(img[src$="stand-yoru.webp"]){aspect-ratio:1.35;background:#f0e9e5}
+#grid .card:nth-child(n):has(img[src$="op-2.webp"]){width:100%;grid-column:1/-1}
+#grid .card:nth-child(n) .frame:has(img[src$="op-2.webp"]){aspect-ratio:1376/768}
+#grid .card .frame img:is([src$="stand-yoru.webp"],[src$="op-2.webp"]){object-fit:contain;transform:none}
+#claw{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:4vw;border-top:1px solid #ddd;padding-top:4vw;scroll-margin-top:80px}
+#indie #claw .clawVisual{display:block;width:100%;padding:0;margin:0;border:0}
+#claw .clawVisual img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain}
+@media(max-width:760px){
+ #claw{display:flex;flex-direction:column;gap:24px;margin-top:12px;padding-top:36px}
+}
