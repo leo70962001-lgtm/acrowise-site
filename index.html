@@ -1,8 +1,42 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACROWISE — CG Design Studio</title><link rel="icon" href="assets/a.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="cover.css"><link rel="stylesheet" href="case.css?v=16"><link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="studio.css?v=20"></head>
+<link rel="preload" as="image" href="assets/orbit-macro-s.webp" fetchpriority="high"><title>ACROWISE — CG Design Studio</title><link rel="icon" href="assets/a.svg"><link rel="stylesheet" href="site.css?v=21"><link rel="stylesheet" href="cover.css?v=21"><link rel="stylesheet" href="case.css?v=16"><link rel="stylesheet" href="folio.css?v=21"><link rel="stylesheet" href="studio.css?v=20"></head>
 <body id="top">
 
+<style>
+#awLoad{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;justify-items:center;gap:16px;background:#f6f6f5;color:#101827;font:600 13px Arial;letter-spacing:.19em;pointer-events:none;transition:opacity .18s;animation:awFallback .25s 4s forwards}
+#awLoad svg{width:64px;height:auto}
+#awLoad span{font:11px Arial;letter-spacing:.12em;color:#505767}
+#awLoad i{width:142px;height:2px;overflow:hidden;background:#dfe2eb}
+#awLoad i:before{content:"";display:block;height:100%;width:55%;background:#2855ff;animation:awSweep 1.1s ease-in-out infinite alternate}
+@keyframes awSweep{from{transform:translateX(-65%)}to{transform:translateX(145%)}}
+@keyframes awFallback{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#awLoad{transition:none}#awLoad i:before{animation:none;width:100%}}
+.awBusy{position:relative}
+.awBusy:after{content:"[  LOADING  /  3D  ]";position:absolute;inset:0;display:grid;place-items:center;z-index:5;color:white;background:#101827;font:13px Arial;letter-spacing:.12em}
+</style>
+<div id="awLoad" role="status"><svg xmlns="http://www.w3.org/2000/svg" width="280" height="240" viewBox="0 0 280 240"><title>ACROWISE</title><g fill="#101827" fill-rule="evenodd" transform="translate(20 20) scale(1)"><path d="M120 0 240 200H193L174 168H89L108 136H155L120 78Z" fill="#101827"/><path d="M0 200 120 0 143.5 39 47 200Z" fill="#2855FF"/></g></svg><b>ACROWISE</b><i></i><span>LOADING</span></div>
+<script>
+(()=>{
+ const panel=document.getElementById('awLoad')
+ function done(){
+  if(!panel.isConnected)return
+  panel.style.opacity='0'
+  setTimeout(()=>panel.remove(),200)
+ }
+ const deep=location.hash||new URLSearchParams(location.search).has('work')
+ if(deep)panel.remove()
+ else{
+  setTimeout(done,3200)
+  for(const event of ['pointerdown','keydown','wheel','touchstart'])addEventListener(event,done,{once:true,passive:true})
+  document.addEventListener('DOMContentLoaded',()=>{
+   const poster=new Image()
+   poster.src=document.querySelector('.reel').poster
+   Promise.allSettled([poster,...document.querySelectorAll('.wing img')].map(img=>img.decode())).then(done)
+  },{once:true})
+ }
+})()
+</script>
 <main><div class="cover" id="start">
  <header class="mast">
  <a class="brand logo" href="index.html">ACROWISE <img alt="" src="assets/a.svg"></a>
@@ -11,7 +45,7 @@
  <button hidden id="menu">Menu</button>
  </header>
  <div class="frame-area"><div class="prism">
-<button class="wing west"></button><button class="wing east"></button><button class="fold" type="button" aria-label="Play ORBIT 01"><video class="reel" loop playsinline muted preload="metadata" poster="assets/orbit-macro.webp" aria-hidden="true"><source src="assets/orbit-macro.mp4" type="video/mp4"></video></button>
+<button class="wing west"></button><button class="wing east"></button><button class="fold" type="button" aria-label="Play ORBIT 01"><video class="reel" loop playsinline muted preload="none" poster="assets/orbit-macro-s.webp" aria-hidden="true"><source src="assets/orbit-preview.mp4" type="video/mp4"></video></button>
  <span class="number" aria-hidden="true">CG</span></div><div class="turn"><button aria-label="Previous works">[ ← ]</button><output>01 / 06</output><button aria-label="Next works">[ → ]</button></div></div>
  <div class="baseline"><div class="transport"><button class="play"><i>[ ▶ ]</i> PLAY</button><button class="freeze" aria-label="Pause preview">[ Ⅱ ]</button></div>
  <div class="context"><a class="entry" href="3d.html">ORBIT 01　↗</a></div>
@@ -40,7 +74,7 @@
 <a href="https://x.com/ACRO_WISE">X　@ACRO_WISE　↗</a>
 <div class="row"><small>© ACROWISE CO., LTD.</small><a href="https://acrowisejapan.booth.pm/">BOOTH Shop ↗</a><a href="#top">Top ↑</a></div></footer>
 <dialog aria-label="ACROWISE"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
-<script src="folio.js?v=16"></script><dialog id="clips" aria-label="SWEET BOMB"><button class="dismiss" aria-label="Close">[ × ]</button><div class="movie"><video muted playsinline controls preload="none" poster="assets/sweet.png" src="assets/sweet.mp4" aria-label="SWEET BOMB"></video><div><button aria-pressed="true" data-zh="預告片">予告編</button><button aria-pressed="false" data-zh="標題動畫">タイトル</button><button aria-pressed="false" data-zh="序章動畫">プロローグ</button><button aria-pressed="false" data-zh="遊戲畫面">ゲーム画面</button></div></div><a href="assets/berry-cg.webp" target="_blank" rel="noopener" data-zh="角色原畫　↗">キャラクター　↗</a><a target="_blank" rel="noopener" href="https://leo70962001-lgtm.github.io/bomb-maids/" data-zh="舊版遊戲　↗">旧版を遊ぶ　↗</a></dialog>
-<script src="assets/three.js"></script><script src="assets/orbit-parts.js"></script><script src="viewer.js"></script><script src="assets/cannon.js"></script><script src="field.js"></script><script src="app.js?v=20"></script><script src="film.js?v=16"></script><script src="prism.js"></script></body></html>
+<script src="folio.js?v=21"></script><dialog id="clips" aria-label="SWEET BOMB"><button class="dismiss" aria-label="Close">[ × ]</button><div class="movie"><video muted playsinline controls preload="none" aria-label="SWEET BOMB"></video><div><button aria-pressed="true" data-zh="預告片">予告編</button><button aria-pressed="false" data-zh="標題動畫">タイトル</button><button aria-pressed="false" data-zh="序章動畫">プロローグ</button><button aria-pressed="false" data-zh="遊戲畫面">ゲーム画面</button></div></div><a href="assets/berry-cg.webp" target="_blank" rel="noopener" data-zh="角色原畫　↗">キャラクター　↗</a><a target="_blank" rel="noopener" href="https://leo70962001-lgtm.github.io/bomb-maids/" data-zh="舊版遊戲　↗">旧版を遊ぶ　↗</a></dialog>
+<script src="lab.js?v=21"></script><script src="app.js?v=21"></script><script src="film.js?v=21"></script><script src="prism.js?v=21"></script></body></html>
 
 

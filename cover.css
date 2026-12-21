@@ -24,7 +24,7 @@
 .cover a:hover,.cover button:not(.fold):hover{opacity:.52}
 .cover .frame-area{position:absolute;inset:14% 0 15%;display:grid;place-items:center}
 .fold{border:none;border-radius:0;position:absolute;inset:0;margin:auto;display:block;width:100%;height:100%;padding:0;background:transparent;cursor:pointer;clip-path:polygon(39.5% 24%,48% 34%,48% 12%,60.5% 25%,60.5% 76%,52% 66%,52% 88%,39.5% 75%);transition:clip-path .85s cubic-bezier(.7,0,.15,1)}
-.reel{display:block;width:100%;height:100%;max-height:none;object-fit:cover;background:#111 url(assets/orbit-macro.webp) center/cover;object-position:50% 50%;transition:transform 1s}
+.reel{display:block;width:100%;height:100%;max-height:none;object-fit:cover;background:#111 url(assets/orbit-macro-s.webp) center/cover;object-position:50% 50%;transition:transform 1s}
 .number{pointer-events:none;z-index:1;position:relative;color:#fff9;font:400 clamp(52px,7svh,108px)/1 Arial;letter-spacing:-.085em;transition:opacity .25s}
 .fold:focus-visible+.number{outline:2px solid #fff;outline-offset:5px}
 .cover.expanded .fold{clip-path:polygon(2% 0,48% 0,48% 0,98% 0,98% 100%,52% 100%,52% 100%,2% 100%)}
@@ -66,7 +66,7 @@ footer#contact{background:#181818;color:white}
 @media(max-height:600px){.cover .mast .directory a{padding:0}.cover .directory{gap:1px}}
 @media(prefers-reduced-motion:no-preference){.cover:not(.expanded) .fold:hover .reel{transform:scale(1.08)}}
 
-.cover .frame-area button.fold{background:#101827 url(assets/orbit-macro.webp) center/cover no-repeat;overflow:hidden}
+.cover .frame-area button.fold{background:#101827 url(assets/orbit-macro-s.webp) center/cover no-repeat;overflow:hidden}
 .cover .fold .reel{opacity:0;pointer-events:none;position:absolute;inset:0}
 .cover .fold .stillFrame{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1s}
 @media(prefers-reduced-motion:no-preference){.cover .fold:hover .stillFrame{transform:scale(1.08)}}

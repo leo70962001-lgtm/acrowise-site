@@ -1,6 +1,6 @@
 (()=>{
-const $=q=>document.querySelector(q),root=$('.cover'),v=$('.reel'),fold=$('.fold'),play=$('.play'),freeze=$('.freeze'),pref=matchMedia('(prefers-reduced-motion:reduce)')
-let running=!pref.matches,visible=false,cinema,origin,hide
+const $=q=>document.querySelector(q),root=$('.cover'),preview=$('.reel'),fold=$('.fold'),play=$('.play'),freeze=$('.freeze'),pref=matchMedia('(prefers-reduced-motion:reduce)')
+let v=preview,running=!pref.matches,visible=false,cinema,origin,hide
 // Retain the last decoded frame over a permanent poster, even when the film moves to the player.
 const surface=document.createElement('canvas')
 surface.className='stillFrame'
@@ -45,8 +45,8 @@ function pause(){running=!running;sync()}
 function end(){
  if(!cinema)return
  clearTimeout(hide)
- fold.append(v);cinema.remove();cinema=null
- v.onclick=v.ontimeupdate=v.onloadedmetadata=null
+ v.pause();v.removeAttribute('src');v.load();cinema.remove();cinema=null
+ v.onclick=v.ontimeupdate=v.onloadedmetadata=null;v=preview
  document.documentElement.style.overflow=''
  $('main').inert=$('footer').inert=false
  root.classList.remove('expanded')
@@ -59,6 +59,11 @@ function open(e){
  cinema.setAttribute('role','dialog');cinema.setAttribute('aria-modal','true');cinema.setAttribute('aria-label','ORBIT 01')
  cinema.innerHTML='<div class="tools"><button aria-label="Play / pause">Ⅱ</button><span>0:00</span><input type="range" min="0" max="6" step=".01" value="0" aria-label="Seek"><span>0:06</span></div><button class="leave" aria-label="Close film">[×]</button>'
  labelFilmExit(cinema.querySelector('.leave'))
+ preview.pause()
+ v=document.createElement('video')
+ v.className='reel';v.loop=true;v.muted=true;v.playsInline=true
+ v.poster=preview.poster
+ v.src='assets/orbit-macro.mp4'
  document.body.append(cinema);cinema.prepend(v)
  $('main').inert=$('footer').inert=true
  document.documentElement.style.overflow='hidden'

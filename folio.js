@@ -9,6 +9,7 @@ const editions=[
  ['Blue Uniform','Character','3D','制服のシルエットを四方向から。','從四個角度觀察制服與髮型的輪廓。','model0']
 ].map(([title,cat,medium,ja,tw,ids])=>({title,cat,medium,ja,tw,images:ids.split(' ').map(n=>'folio/'+n+'.webp')}))
 const gateEdition={title:'Gate',medium:'2D',ja:'城門の正面と二方向の城壁。',tw:'城門正立面和兩側城牆的結構設計。',images:['gate.jpg','folio/wall1.webp','folio/wall2.webp']}
+const studies={title:'CG Studies',medium:'3D',images:['azure.webp','daylight.webp','spear.webp'],ja:'車体の反射、窓辺の光、槍を構える一瞬。',tw:'車身的倒影、窗邊的日光，以及長槍出手的瞬間。'}
 const thumb=f=>f.replace('.webp','-s.webp')
 function browseEdition(book){
  const box=document.createElement('dialog'),zh=document.documentElement.lang==='zh-Hant'
@@ -57,14 +58,13 @@ function compose(btn,book){
  }
 }
 function featurePanel(btn,type){
- btn.classList.add('featurePanel',type==='bike'?'cobalt':'night')
+ btn.classList.add('featurePanel',type==='bike'?'cobalt':'studies')
  const bike=type==='bike',labels=btn.querySelectorAll('strong,small')
- const pictures=bike?Array(3).fill('folio/model8.webp'):['nightfall.webp','office.webp','fire.webp']
+ const pictures=bike?Array(3).fill('folio/model8.webp'):studies.images.map(thumb)
  btn.replaceChildren()
  const panel=document.createElement('span')
  panel.className='triptych'
  panel.innerHTML=pictures.map(src=>'<span><img alt="" loading="lazy" src="assets/'+src+'"></span>').join('')
- if(!bike)panel.firstChild.insertAdjacentHTML('beforeend','<b>[ ▶ ]　00:24</b>')
  btn.append(panel,...labels)
 }
 function labelFilmExit(button){
@@ -74,22 +74,13 @@ function labelFilmExit(button){
  button.setAttribute('aria-keyshortcuts','Escape')
  button.classList.add('filmExit')
 }
-function playNight(){
- const d=document.createElement('dialog')
- d.className='folioViewer filmScreen'
- d.innerHTML='<div class="rail"><span>NIGHTFALL　/　3D ANIMATION</span><button aria-label="Close">[ × ]</button></div><video controls autoplay muted playsinline poster="assets/nightfall.webp" src="assets/nightfall.mp4"></video>'
- labelFilmExit(d.querySelector('button'))
- d.querySelector('button').onclick=()=>d.close()
- d.onclose=()=>{d.querySelector('video').pause();d.remove()}
- document.body.append(d);d.showModal()
-}
 const host=document.querySelector('#modelIndex')
 if(host){
- for(const type of ['bike','movie']){
+ for(const type of ['bike','studies']){
  const btn=document.createElement('button')
- btn.innerHTML='<strong>'+(type==='bike'?'Cobalt Rider':'Nightfall')+'　↗</strong>'
+ btn.innerHTML='<strong>'+(type==='bike'?'Cobalt Rider':studies.title)+'　↗</strong>'
  featurePanel(btn,type)
- btn.onclick=()=>type==='bike'?browseEdition(editions.find(b=>b.title==='Cobalt Rider')):playNight()
+ btn.onclick=()=>type==='bike'?browseEdition(editions.find(b=>b.title==='Cobalt Rider')):browseEdition(studies)
  host.append(btn)
  }
 }

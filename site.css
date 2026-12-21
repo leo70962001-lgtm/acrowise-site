@@ -5,7 +5,7 @@ header{position:absolute;z-index:8;top:0;left:var(--pad);right:var(--pad);height
 nav{gap:40px}#lang{border-left:1px solid #fff5;padding-left:30px;font-size:13px}.contact{padding:13px 21px;background:var(--blue);border-radius:32px}header a:hover,header button:hover{color:#90c7ff}.contact:hover{color:white;background:#467aff}#menu{display:none}
 #hero{position:relative;isolation:isolate;overflow:hidden;height:92svh;min-height:700px;max-height:1120px;color:white;background:radial-gradient(ellipse 65% 92% at 76% 60%,#385785 0,#152d54 42%,#091427 73%,#050b16)}
 #hero:not([data-slide="0"]){background:linear-gradient(180deg,#030816a6,transparent 34%),linear-gradient(50deg,#070e22ef,transparent 68%),var(--pic) center/cover}
-#hero[data-slide="1"]{--pic:url(assets/sakura.jpg)}#hero[data-slide="2"]{--pic:url(assets/work12.png)}
+#hero[data-slide="1"]{--pic:url(assets/ruins.webp)}#hero[data-slide="2"]{--pic:url(assets/work12.png)}
 .scene{position:absolute;inset:0;z-index:-1}canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
 #hero:not([data-slide="0"]) canvas{cursor:auto}
 .caption{position:absolute;top:52%;left:var(--pad);transform:translateY(-50%);pointer-events:none}

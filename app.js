@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 let zh=false,filter='All';
 const works=[
-['sakura.jpg','桜の坂道','World','Background art','桜並木とゴールゲートを描いた背景美術。石垣の影と雲の光で坂道の奥行きを表現。','櫻花街道背景美術。石牆的陰影與遠方雲光帶出坡道的縱深。'],
+['ruins-s.webp','Sunlit Ruins','World','Background art','遺跡に斜めから差す光と、手前の人物で空間の広さを探った背景ラフ。','斜光穿過斷柱，入口前的人影襯出遺跡的尺度。場景明暗概念稿。'],
 ['work12.png','MyVket — 五色屋「払暁」','World','HIKKY','和室のルームモデルを制作しました。','和室空間模型製作。'],
 ['sphinx.png','Sphinx','Character','Design study','クリーチャーの正面・側面と装飾、表面素材の設定。','生物正面、側面、裝飾與表面材質設定。'],
 ['tree_rena.png','Rena','Character','Design study','衣装の配色と、側面・背面のシルエット。','服裝配色、側面與背面輪廓設定。'],
@@ -26,7 +26,7 @@ for(const book of editions){
  works.push([cover,book.title,book.cat,book.medium,book.ja,book.tw])
  editionMap.set(cover,book)
 }
-works.push(['nightfall.webp','Nightfall','Motion','3D'])
+works.push([thumb(studies.images[0]),studies.title,'Studies','3D'])
 const classroomWorld=works.push(['classroom-x.jpg','ClassRoom','VRChat','3D',
  '放課後の教室。帰ろうとしても、同じ場所に戻ってしまう。古い本を開くと、窓の外はもう夜。懐中電灯を手に、教室を探索しよう。',
  '午後，你在空無一人的教室醒來。每次推門離開，都會回到原地。翻開一本舊書，窗外已是深夜。拿起手電筒，找找教室裡藏著什麼。',
@@ -42,10 +42,10 @@ function show(html){
 
 const hero=$('#hero'),canvas=$('#drone');
 let scene=null,index=0,focus=false;
-try{scene=buildStudio(THREE,canvas)}catch(e){hero.classList.add('static');console.warn(e)}
+
 const slides=[
 ['ACROWISE　/　3D LAB','ORBIT 01','コンセプトスマートフォンを回転・分解。','旋轉與拆解原創概念手機。','3Dで見る','探索 3D'],
-['BACKGROUND ART','桜の坂道','春の街並みを描いた背景美術。','以春日街道為主題的場景美術。','作品を見る','查看作品'],
+['BACKGROUND ART','Sunlit Ruins','遺跡の背景ラフ。','遺跡場景明暗概念稿。','作品を見る','查看作品'],
 ['WORLD MODELING','五色屋「払暁」','株式会社HIKKY ｜ MyVket ルームモデル制作','HIKKY ｜ MyVket 房間模型製作','作品を見る','查看作品']];
 function select(n){
  index=(n+3)%3;hero.dataset.slide=index;scene?.select(index);
@@ -73,7 +73,7 @@ const matches=(w,key)=>key==='Selected'?[23,26,18,0,1].includes(works.indexOf(w)
 function label(w){
  const [img,,cat,credit]=w;
  if(cat==='VRChat')return '3D　/　VRChat World'
- if(cat==='Motion')return '3D　/　ANIMATION　00:24';if(credit==='3D')return '3D　/　'+(zh?'模型製作':'モデリング');if(credit==='2D')return '2D　/　'+(zh?'插畫與設定':'イラスト・設定');if(cat==='Graphic')return '2D　/　'+(credit==='Identity'?(zh?'名片識別':'名刺デザイン'):(zh?'賀卡插畫':'ポストカード'));if(cat==='Film')return '3D　/　CG FILM + WEBGL';if(cat==='Game')return zh?'2D　/　獨立開發':'2D　/　自主開発';const kind=credit==='HIKKY'?(img==='work13.png'?['アバター・背景','角色與場景']:['ルームモデル','空間建模']):cat==='Props'?['自社商品','自有商品']:cat==='Character'?['キャラクター設定','角色設定']:img==='gate.jpg'?['建築設定','建築設定']:['背景美術','背景美術'];
+ if(credit==='3D')return '3D　/　'+(zh?'模型製作':'モデリング');if(credit==='2D')return '2D　/　'+(zh?'插畫與設定':'イラスト・設定');if(cat==='Graphic')return '2D　/　'+(credit==='Identity'?(zh?'名片識別':'名刺デザイン'):(zh?'賀卡插畫':'ポストカード'));if(cat==='Film')return '3D　/　CG FILM + WEBGL';if(cat==='Game')return zh?'2D　/　獨立開發':'2D　/　自主開発';const kind=credit==='HIKKY'?(img==='work13.png'?['アバター・背景','角色與場景']:['ルームモデル','空間建模']):cat==='Props'?['自社商品','自有商品']:cat==='Character'?['キャラクター設定','角色設定']:img==='gate.jpg'?['建築設定','建築設定']:['背景美術','背景美術'];
  return [media(w),kind[+zh],credit==='HIKKY'?'HIKKY':w[6]?'VRChat':''].filter(Boolean).join('　/　')
 }
 function applyFilter(key){
@@ -91,12 +91,13 @@ function applyFilter(key){
 for(let key of Object.keys(tabs)){
  let b=document.createElement('button');b.dataset.key=key;b.setAttribute('aria-controls','grid');b.onclick=()=>applyFilter(key);$('.filters').append(b)
 }
-function detail(item){const [img,title,cat,credit,jp,tw,id]=item;
+function detail(item){let [img,title,cat,credit,jp,tw,id]=item;
 if(cat==='VRChat'){
  show(`<img src="assets/${img}" alt="${title}"><article class="vrcInfo"><h3>${title}</h3><p>${label(item)}　/　${zh?'世界作者':'作者'}　柊莉hiiri</p><p>${zh?tw:jp}</p><a href="${id}" target="_blank" rel="noopener">${zh?'在 VRChat 開啟世界':'VRChat でワールドを開く'}　↗</a><a href="https://x.com/ACRO_WISE/status/1853756646838993177" target="_blank" rel="noopener">${zh?'X 原文':'X の投稿'}　↗</a></article>`)
  return
 }
-if(cat==='Motion'){playNight();return}
+if(cat==='Studies'){browseEdition(studies);return}
+if(img==='ruins-s.webp')img='ruins.webp'
 if(editionMap.has(img)){browseEdition(editionMap.get(img));return}
 if(cat==='Film'){location.href=zh?'3d-zh.html':'3d.html';return}
 if(cat==='Game'){location.hash='indie';$('#indie').scrollIntoView();return}
@@ -122,7 +123,7 @@ function render(){
  btn.classList.add('edition')
  if(book.images.length>1)btn.querySelector('strong').insertAdjacentHTML('beforeend','<em> [ 0'+book.images.length+' ]</em>')
 }
-if(i===23||i===26)featurePanel(btn,i===23?'bike':'movie')
+if(i===23||i===26)featurePanel(btn,i===23?'bike':'studies')
  else if(editionMap.get(img)?.images.length>1)compose(btn,editionMap.get(img))
  btn.onclick=()=>detail(item);$('#grid').append(btn)
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){btn.classList.add('wait');reveal.observe(btn);btn.onfocus=()=>btn.classList.remove('wait')}
@@ -188,9 +189,23 @@ new IntersectionObserver(([entry])=>{
  inView=entry.intersectionRatio>=.25
  syncPreview()
 },{threshold:.25}).observe(preview)
+let started=false
+function startLab(){
+ if(started||!labPanel.open)return
+ started=true
+ prepareModel(hero,()=>{
+  scene=buildStudio(THREE,canvas)
+  select(index);reset()
+ },()=>{hero.classList.add('static');select(index);$('#view').disabled=false})
+ const fieldStage=$('#stage')
+ fieldStage.classList.add('awBusy')
+ Promise.all([loadModel(),scriptOnce('assets/cannon.js')]).then(()=>scriptOnce('field.js'))
+ .catch(()=>fieldStage.classList.add('still')).finally(()=>fieldStage.classList.remove('awBusy'))
+}
+labPanel.addEventListener('toggle',startLab)
 function revealLab(){
  if(['#labPanel','#hero','#stage'].includes(location.hash)){
-  labPanel.open=true
+  labPanel.open=true;startLab()
   $(location.hash).scrollIntoView()
  }
 }

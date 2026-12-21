@@ -21,7 +21,7 @@ function localize(){
  b.onclick=()=>{$('dialog img').src='assets/'+img;$('dialog img').alt=title;$('dialog h3').textContent=title;$('dialog p').textContent=desc;$('dialog a').textContent=id?'BOOTH ↗':'ACROWISE Works ↗';$('dialog a').href=id?'https://acrowisejapan.booth.pm/items/'+id:'https://acro-wise.com/works/';$('dialog').showModal()}
  }
  if(scene){let opts=[['全体','完整機身'],['内部構造','內部總覽'],...scene.names,['表紙のマクロ撮影','封面微距']];$('select').innerHTML=opts.map((a,i)=>'<option value="'+(i===0?-1:i===1?-2:i===14?-3:i-2)+'">'+(i>1&&i<14?String(i-1).padStart(2,'0')+'　':'')+a[+zh]+'</option>').join('');sync()}
- if(!scene)$('.intro p').textContent=zh?'ORBIT 01 概念手機。此裝置目前顯示靜態預覽。':'コンセプトスマートフォンの静止画プレビューです。'
+ if(document.body.classList.contains("still"))$('.intro p').textContent=zh?'ORBIT 01 概念手機。此裝置目前顯示靜態預覽。':'コンセプトスマートフォンの静止画プレビューです。'
  state()
 }
 function state(){
@@ -29,7 +29,6 @@ function state(){
  $('#pause').textContent=scene?.paused?'▶':'Ⅱ';$('#pause').setAttribute('aria-label',scene?.paused?'Play':'Pause')
 }
 function mode(i){scene?.mode(i);all('#modes button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
-try{scene=buildStudio(THREE,$('canvas'));scene.focus(true)}catch(e){document.body.classList.add('still');console.warn(e)}
 $('#lang').onclick=()=>{zh=!zh;localize()}
 $('#split').onclick=()=>{split=!split;scene.explode(split);state()}
 $('#flip').onclick=()=>scene.flip()
@@ -52,3 +51,24 @@ $('nav').onclick=()=>$('#navBtn').click()
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('nav').hidden)$('#navBtn').click()})
 $('#macroView').onclick=()=>{const el=$('select');el.value=part===-3?'-1':'-3';el.dispatchEvent(new Event('change'))}
 mode(0);localize()
+
+const lab=$('#lab')
+const macroPage=location.pathname.endsWith('3d-macro.html')
+let requested=false
+function startLab(){
+ if(requested)return
+ requested=true
+ prepareModel(lab,()=>{
+  scene=buildStudio(THREE,$('#stage canvas'))
+  scene.focus(true)
+  localize()
+  if(macroPage){part=-3;scene.pick(part);sync()}
+ },()=>{document.body.classList.add('still');localize()})
+}
+const observer=new IntersectionObserver(entries=>{
+ if(entries.some(e=>e.isIntersecting)){observer.disconnect();startLab()}
+},{rootMargin:'700px'})
+observer.observe(lab)
+if(macroPage||location.hash==='#lab')startLab()
+if(macroPage)lab.scrollIntoView()
+document.querySelectorAll('a[href="#lab"]').forEach(a=>a.addEventListener('click',startLab))

@@ -7,10 +7,10 @@
   $('.turn output').textContent=String(group+1).padStart(2,'0')+' / '+String(pairs.length).padStart(2,'0')
   wings.forEach((btn,i)=>{
    const item=works[pairs[group][i]],pic=new Image()
-   pic.alt='';pic.style.objectPosition=({12:'50% 44%',18:'56%',19:'50%',21:'50%',22:'25%',23:'43%',14:'34%',15:'14%',0:'41%',17:'50%'})[pairs[group][i]]||'';pic.src='assets/'+item[0]
+   pic.alt='';pic.style.objectPosition=({12:'50% 44%',18:'56%',19:'50%',21:'50%',22:'25%',23:'43%',14:'34%',15:'14%',0:'41%',17:'50%'})[pairs[group][i]]||'';pic.fetchPriority='high';pic.src='assets/'+(item[2]==='Game'?'berry-cg-s.webp':item[0])
    btn.setAttribute('aria-label',item[1]);btn.onclick=()=>detail(item)
    btn.dataset.kind=item[2]
-   if(item[2]==='Game')pic.src='assets/berry-cg.webp'
+
    const caption=document.createElement('span');caption.textContent=item[1]+' ↗'
    btn.replaceChildren(pic,caption)
   })
