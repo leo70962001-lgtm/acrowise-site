@@ -3,14 +3,18 @@ const editions=[
  ['Once Upon a Time','Character','2D','絵本の世界を一枚に収めたキービジュアルと登場人物の設定画。','從童話主視覺走進角色設定，細看王子、天鵝弓手和小紅帽。','art2 art3 art4 art5'],
  ['After Hours','World','2D','天井から見下ろした部屋。モニターの明かりを中心に家具を配置。','從天花板俯視房間，家具圍繞著螢幕的亮光展開。','art1'],
  ['Above the Clouds','Character','2D','雲の上に立つ姿と、虎に乗る武将の設定画。','雲上的直幅插畫，搭配騎虎武將的盔甲和武器設定。','art9 art10'],
- ['Samurai','Character','3D','羽織と袴の輪郭を異なる角度から。','從正面到背面，比較武士衣袖和褲裙的輪廓。','model6 model7'],
- ['Cobalt Rider','Props','3D','青いカウルと金属の反射を描き分けたスクーター。','藍色速克達的車殼和金屬零件，呈現兩種不同的光澤。','model8'],
+ ['Ondine','Props','3D','海辺の光をイメージした VRChat 衣装。パステルとモノトーンの全5色。','VRChat 服裝設計，從柔和的海洋色系到黑白兩色，共五款配色。','ondine1 ondine2'],
+ ['Kinotomi','Props','3D','蛇の曲線と「乙巳」の文字を対にした VRChat 用イヤリング。','VRChat 耳飾設計，以蛇形曲線搭配「乙巳」字樣。','kinotomi1 kinotomi2'],
  ['Pigeon','Character','3D','翼を広げた鳥の前面と背面。','展翼的鴿子，對照正面和背面的羽毛配置。','model5'],
  ['Blue Uniform','Character','3D','制服のシルエットを四方向から。','從四個角度觀察制服與髮型的輪廓。','model0']
 ].map(([title,cat,medium,ja,tw,ids])=>({title,cat,medium,ja,tw,images:ids.split(' ').map(n=>'folio/'+n+'.webp')}))
+const kinotomi=editions.find(b=>b.title==='Kinotomi')
+kinotomi.layout='diptych'
+editions.find(b=>b.title==='Ondine').layout='diptych'
+const berryBook={title:'Berry Expressions',medium:'2D',layout:'expressions',images:['cheer','wonder','cry','proud'].map(n=>'../game/img/ex-berry-'+n+'.webp'),ja:'『SWEET BOMB』のベリー。喜び、驚き、涙、得意げなポーズ。',tw:'《SWEET BOMB》主角 Berry 的四種表情，從歡呼、驚訝、落淚到得意。'}
 const gateEdition={title:'Gate',medium:'2D',ja:'城門の正面と二方向の城壁。',tw:'城門正立面和兩側城牆的結構設計。',images:['gate.jpg','folio/wall1.webp','folio/wall2.webp']}
 const studies={title:'CG Studies',medium:'3D',images:['azure.webp','daylight.webp','spear.webp'],ja:'車体の反射、窓辺の光、槍を構える一瞬。',tw:'車身的倒影、窗邊的日光，以及長槍出手的瞬間。'}
-const thumb=f=>f.replace('.webp','-s.webp')
+const thumb=f=>f.startsWith('../game/')?f:f.replace('.webp','-s.webp')
 function browseEdition(book){
  const box=document.createElement('dialog'),zh=document.documentElement.lang==='zh-Hant'
  box.className='folioViewer'
@@ -57,10 +61,22 @@ function compose(btn,book){
   const im=new Image();im.loading='lazy';im.alt='';im.src='assets/'+thumb(file);target.append(im)
  }
 }
+function albumPanel(btn,book){
+ btn.classList.add('featurePanel',book.layout)
+ const panel=document.createElement('span')
+ panel.className='album'
+ for(const file of book.images){
+  const image=new Image()
+  image.loading='lazy';image.alt='';image.src='assets/'+thumb(file)
+  panel.append(image)
+ }
+ btn.querySelector('.frame')?.remove()
+ btn.prepend(panel)
+}
 function featurePanel(btn,type){
- btn.classList.add('featurePanel',type==='bike'?'cobalt':'studies')
- const bike=type==='bike',labels=btn.querySelectorAll('strong,small')
- const pictures=bike?Array(3).fill('folio/model8.webp'):studies.images.map(thumb)
+ btn.classList.add('featurePanel',type)
+ const labels=btn.querySelectorAll('strong,small')
+ const pictures=studies.images.map(thumb)
  btn.replaceChildren()
  const panel=document.createElement('span')
  panel.className='triptych'
@@ -76,11 +92,12 @@ function labelFilmExit(button){
 }
 const host=document.querySelector('#modelIndex')
 if(host){
- for(const type of ['bike','studies']){
+ for(const book of [kinotomi,studies]){
  const btn=document.createElement('button')
- btn.innerHTML='<strong>'+(type==='bike'?'Cobalt Rider':studies.title)+'　↗</strong>'
- featurePanel(btn,type)
- btn.onclick=()=>type==='bike'?browseEdition(editions.find(b=>b.title==='Cobalt Rider')):browseEdition(studies)
+ btn.innerHTML='<strong>'+book.title+'　↗</strong>'
+ if(book.layout)albumPanel(btn,book)
+ else featurePanel(btn,'studies')
+ btn.onclick=()=>browseEdition(book)
  host.append(btn)
  }
 }

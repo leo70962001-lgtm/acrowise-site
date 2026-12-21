@@ -1,10 +1,10 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
 let zh=false,filter='All';
 const works=[
-['ruins-s.webp','Sunlit Ruins','World','Background art','遺跡に斜めから差す光と、手前の人物で空間の広さを探った背景ラフ。','斜光穿過斷柱，入口前的人影襯出遺跡的尺度。場景明暗概念稿。'],
+['evening-s.webp','Evening Crossing','World','Background art','電車が橋を渡る夕暮れの街。『SWEET BOMB』のオープニング背景。','電車穿過河上的鐵橋，沿岸的燈光逐一亮起。《SWEET BOMB》序章背景。'],
 ['work12.png','MyVket — 五色屋「払暁」','World','HIKKY','和室のルームモデルを制作しました。','和室空間模型製作。'],
 ['sphinx.png','Sphinx','Character','Design study','クリーチャーの正面・側面と装飾、表面素材の設定。','生物正面、側面、裝飾與表面材質設定。'],
-['tree_rena.png','Rena','Character','Design study','衣装の配色と、側面・背面のシルエット。','服裝配色、側面與背面輪廓設定。'],
+[thumb(berryBook.images[0]),berryBook.title,'Character','2D',berryBook.ja,berryBook.tw],
 ['work11.png','MyVket — Trick or Treat','World','HIKKY','ハロウィンをテーマにしたルームモデルを制作しました。','萬聖節主題房間建模。'],
 ['work13.png','Virtual Market 2023 Summer','World','HIKKY','企業ブース内のアバターと背景モデルの制作に参加しました。','參與企業展位內的角色與背景模型製作。'],
 ['work2.jpg','Aviate','Props','VRChat','VRChat用サングラス。','VRChat 太陽眼鏡配件。','5967679'],
@@ -20,7 +20,7 @@ works.push(
  ['print-dragon.webp','Lucky Dragon','Graphic','Postcard','数字の曲線に龍の尾を重ねた年賀状。','讓龍尾沿著數字轉彎，把年份融進賀卡插畫。'],
  ['print-bells.webp','Christmas Bells','Graphic','Postcard','リボンからベル、ケーキへと視線をつなぐクリスマスカード。','從緞帶、金鈴到蛋糕，沿著直式卡片安排聖誕節圖案。'],
  ['print-vet.webp','Pet Clinic','Graphic','Identity','動物病院の名刺から、動物たちを描いたシンボルを抜粋。','動物醫院名片的識別細節，以貓、兔子與狗圍繞醫療符號。'])
-const editionMap=new Map([['gate.jpg',gateEdition]])
+const editionMap=new Map([['gate.jpg',gateEdition],[thumb(berryBook.images[0]),berryBook]])
 for(const book of editions){
  const cover=thumb(book.images[0])
  works.push([cover,book.title,book.cat,book.medium,book.ja,book.tw])
@@ -45,7 +45,7 @@ let scene=null,index=0,focus=false;
 
 const slides=[
 ['ACROWISE　/　3D LAB','ORBIT 01','コンセプトスマートフォンを回転・分解。','旋轉與拆解原創概念手機。','3Dで見る','探索 3D'],
-['BACKGROUND ART','Sunlit Ruins','遺跡の背景ラフ。','遺跡場景明暗概念稿。','作品を見る','查看作品'],
+['BACKGROUND ART','Evening Crossing','夕暮れの街を描いた『SWEET BOMB』の背景。','《SWEET BOMB》序章的城市夕景。','作品を見る','查看作品'],
 ['WORLD MODELING','五色屋「払暁」','株式会社HIKKY ｜ MyVket ルームモデル制作','HIKKY ｜ MyVket 房間模型製作','作品を見る','查看作品']];
 function select(n){
  index=(n+3)%3;hero.dataset.slide=index;scene?.select(index);
@@ -97,7 +97,7 @@ if(cat==='VRChat'){
  return
 }
 if(cat==='Studies'){browseEdition(studies);return}
-if(img==='ruins-s.webp')img='ruins.webp'
+if(img==='evening-s.webp')img='../game/tools/sweet-bomb-11/city13/input/city13-1-first.png'
 if(editionMap.has(img)){browseEdition(editionMap.get(img));return}
 if(cat==='Film'){location.href=zh?'3d-zh.html':'3d.html';return}
 if(cat==='Game'){location.hash='indie';$('#indie').scrollIntoView();return}
@@ -123,7 +123,9 @@ function render(){
  btn.classList.add('edition')
  if(book.images.length>1)btn.querySelector('strong').insertAdjacentHTML('beforeend','<em> [ 0'+book.images.length+' ]</em>')
 }
-if(i===23||i===26)featurePanel(btn,i===23?'bike':'studies')
+if(i===26)featurePanel(btn,'studies')
+ else if(editionMap.get(img)?.layout)albumPanel(btn,editionMap.get(img))
+ else if(img==='evening-s.webp')btn.classList.add('cityScene')
  else if(editionMap.get(img)?.images.length>1)compose(btn,editionMap.get(img))
  btn.onclick=()=>detail(item);$('#grid').append(btn)
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){btn.classList.add('wait');reveal.observe(btn);btn.onfocus=()=>btn.classList.remove('wait')}

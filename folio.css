@@ -40,10 +40,6 @@ dialog.folioViewer{background:#f9f9f8;width:min(94vw,1420px);max-width:none;max-
 .featurePanel .triptych>span{min-height:0;position:relative;display:block;overflow:hidden;background:#e6eaed}
 .featurePanel .triptych>span:first-child{grid-row:span 2}
 #modelIndex .featurePanel .triptych img,.featurePanel .triptych img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0;background:none;margin:0}
-#modelIndex .cobalt .triptych>span:first-child img,.cobalt .triptych>span:first-child img{object-fit:contain}
-.cobalt .triptych>span:nth-child(2) img{transform:scale(2.45);transform-origin:34% 47%}
-.cobalt .triptych>span:nth-child(3) img{transform:scale(2.45);transform-origin:76% 65%}
-.cobalt .triptych>span:first-child{background:radial-gradient(ellipse at 50% 80%,#bac3cd,#eef0f1 63%)}
 .studies b{position:absolute;bottom:6%;left:4%;color:white;font:400 clamp(12px,1.4vw,22px) Arial;text-shadow:0 1px 5px #000}
 .filmScreen video{width:100%;max-height:77svh;object-fit:contain;background:black}
 #grid .card.edition:has(.composite):nth-child(n){grid-column:1/-1;width:100%}
@@ -70,3 +66,12 @@ dialog.folioViewer{background:#f9f9f8;width:min(94vw,1420px);max-width:none;max-
 
 .featurePanel.studies .triptych>span:first-child img{object-position:64% center}
 #hero.awBusy:after,#lab.awBusy:after{inset:24% 0 auto;height:35vh;pointer-events:none}
+
+.featurePanel .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,16px);margin-bottom:12px}
+#modelIndex .featurePanel .album img,#grid .card.featurePanel .album img{width:100%;height:auto;display:block;object-fit:contain;aspect-ratio:1;margin:0;transform:none}
+#grid .expressions .album{grid-template-columns:repeat(4,minmax(0,1fr))}
+#grid .card.expressions .album img{aspect-ratio:4/5;background:#f4ecee}
+#grid .card.cityScene:nth-child(n){grid-column:1/-1;width:min(100%,672px);justify-self:center}
+#grid .card.cityScene:nth-child(n) .frame{height:auto;aspect-ratio:auto}
+#grid .card.cityScene:nth-child(n) .frame img{display:block;position:static;width:100%;height:auto;object-fit:contain;transform:none}
+@media(max-width:640px){#grid .expressions .album{grid-template-columns:1fr 1fr}}
