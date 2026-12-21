@@ -178,6 +178,27 @@ const query=new URLSearchParams(location.search)
 if(query.get('lang')==='zh')$('#lang').click()
 if(['2D','3D','All'].includes(query.get('type')))applyFilter(query.get('type'))
 
+// Some embedded browsers reuse the tab for external links and rebuild the page on Back.
+const contactLink=$('#contact>a')
+contactLink.addEventListener('click',()=>{
+ history.replaceState({...history.state,contactReturn:{filter,zh}},'')
+})
+// Clear the one-time marker after returning, including tab switches and cached pages.
+function clearContactReturn(){
+ if(!history.state?.contactReturn)return
+ const {contactReturn,...rest}=history.state
+ history.replaceState(rest,'')
+}
+addEventListener('pageshow',clearContactReturn)
+addEventListener('focus',clearContactReturn)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)clearContactReturn()})
+const savedContact=history.state?.contactReturn
+if(savedContact && performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+ if(savedContact.zh!==zh)$('#lang').click()
+ if(savedContact.filter!==filter)applyFilter(savedContact.filter)
+ requestAnimationFrame(()=>contactLink.scrollIntoView({block:'nearest',behavior:'instant'}))
+}
+
 
 
 
