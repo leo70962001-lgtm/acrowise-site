@@ -9,7 +9,7 @@ const works=[
 ['work13.png','Virtual Market 2023 Summer','World','HIKKY','企業ブース内のアバターと背景モデルの制作に参加しました。','參與企業展位內的角色與背景模型製作。'],
 ['work2.jpg','Aviate','Props','VRChat','VRChat用サングラス。','VRChat 太陽眼鏡配件。','5967679'],
 ['../game/img/stand-yoru.webp','Yoru','Character','Design study','『SWEET BOMB』のヨル。銀のトレイにティーセットを載せた立ち絵。','《SWEET BOMB》角色立繪。Yoru 端著銀色托盤，準備為客人上茶。'],
-['../game/img/op-2.webp','Moonlit Hill','World','Background art','丘の上の小さな家と、遠くに広がる町の灯り。『SWEET BOMB』の背景美術。','《SWEET BOMB》場景美術。月光照亮山丘上的小屋，遠方的城鎮亮起點點燈火。'],
+['sky-parcel.webp','Sky Parcel — Air Mail','World','Background art','『Sky Parcel』の背景美術。昼の浮島を飛ぶ猫と、夕暮れの港を見下ろすウサギ。','《天空郵局》機台背景原畫。飛行貓掠過晴空下的浮島，兔子搭著飛船俯瞰黃昏的港灣。'],
 ['work5.jpg','Classroom Set','Props','VRChat','教室の机と椅子、小物の3Dモデル。','教室桌椅與小物模型。','5507684'],
 ['gate.jpg','Gate','World','Environment design','門と城壁の正面図と平面図。','城門與圍牆正面及平面設計圖。'],
 ['work6.jpg','Drum Set','Props','VRChat','VRChat向けのドラムセット。','VRChat 爵士鼓組模型。','5506991']];
@@ -183,12 +183,13 @@ if(['2D','3D','All'].includes(query.get('type')))applyFilter(query.get('type'))
 
 
 const movie=$('.movie video'),clips=$('#clips'),labPanel=$('#labPanel')
-$('#trailer').onclick=()=>{labelFilmExit(clips.querySelector('.dismiss'));clips.showModal();preview.pause();movie.muted=false;playTab(0)}
+$('#trailer').onclick=()=>{labelFilmExit(clips.querySelector('.dismiss'));clips.showModal();syncPreviews();movie.muted=false;playTab(0)}
 clips.querySelector('.dismiss').onclick=()=>clips.close()
 clips.onclick=e=>{if(e.target===clips)clips.close()}
-clips.onclose=()=>{movie.pause();syncPreview()}
-const preview=$('.teaser video'), togglePreview=$('.teaser button')
+clips.onclose=()=>{movie.pause();syncPreviews()}
 const still=matchMedia('(prefers-reduced-motion: reduce)')
+const previews=Array.from(all('#indie .teaser'),box=>{
+const preview=box.querySelector('video'),togglePreview=box.querySelector('button')
 let inView=false, wantsPlay=!still.matches
 function previewLabel(){
  const paused=preview.paused
@@ -204,12 +205,15 @@ preview.onplay=preview.onpause=previewLabel
 previewLabel()
 $('#lang').addEventListener('click',previewLabel)
 togglePreview.onclick=()=>{wantsPlay=preview.paused;syncPreview()}
-still.onchange=()=>{wantsPlay=!still.matches;syncPreview()}
+still.addEventListener("change",()=>{wantsPlay=!still.matches;syncPreview()})
 document.addEventListener('visibilitychange',syncPreview)
 new IntersectionObserver(([entry])=>{
  inView=entry.intersectionRatio>=.25
  syncPreview()
 },{threshold:.25}).observe(preview)
+return syncPreview
+})
+function syncPreviews(){previews.forEach(sync=>sync())}
 let started=false
 function startLab(){
  if(started||!labPanel.open)return
