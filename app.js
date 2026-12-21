@@ -111,7 +111,18 @@ show('<img src="assets/'+img+'" alt="'+title+'"><article><h3>'+title+'</h3><p>'+
 const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){entry.target.classList.remove('wait');reveal.unobserve(entry.target)}
 }),{rootMargin:'50px'});
+function loadCard(card){
+ for(const image of card.querySelectorAll('img[data-src]')){
+  image.src=image.dataset.src
+  delete image.dataset.src
+ }
+ nearGrid.unobserve(card)
+}
+const nearGrid=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting)loadCard(entry.target)
+},{rootMargin:'420px 0px'})
 function render(){
+ nearGrid.disconnect()
  reveal.disconnect();
  $('#grid').replaceChildren();
  for(const i of [23,26,classroomWorld,21,13,18,19,0,1,20,4,5,12,14,15,16,3,2,7,8,17,10,6,9,11,22,24,25]){const item=works[i];const [img,title,cat,credit]=item;
@@ -127,6 +138,14 @@ if(i===26)featurePanel(btn,'studies')
  else if(editionMap.get(img)?.layout)albumPanel(btn,editionMap.get(img))
  else if(img==='evening-s.webp')btn.classList.add('cityScene')
  else if(editionMap.get(img)?.images.length>1)compose(btn,editionMap.get(img))
+ if(filter==='Selected'&&i!==23){
+  for(const image of btn.querySelectorAll('img')){
+   image.dataset.src=image.getAttribute('src')
+   image.removeAttribute('src')
+  }
+  btn.addEventListener('focus',()=>loadCard(btn),{once:true})
+  nearGrid.observe(btn)
+ }
  btn.onclick=()=>detail(item);$('#grid').append(btn)
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){btn.classList.add('wait');reveal.observe(btn);btn.onfocus=()=>btn.classList.remove('wait')}
  }
